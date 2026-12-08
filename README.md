@@ -1,47 +1,47 @@
 # Simpul
 
-Website kecil untuk sales mencatat orang-orang yang mereka kenal.
+Simpul itu website buat sales nyatet kenalan mereka.
 
-Saya membuat ini karena kontak di HP cuma berisi nama dan nomor. Kalau ada klien yang tanya "kamu kenal orang yang suka jalan-jalan nggak?", susah mengingatnya. Di Simpul, setiap orang bisa diberi tag seperti liburan, properti, atau golf, ditambah catatan tentang mereka, lalu dicari lagi saat dibutuhkan.
+Awalnya karena kontak di HP isinya cuma nama sama nomor. Pas ada klien nanya "ada kenalan yang suka jalan-jalan nggak?", yang keinget paling dua tiga orang. Jadi di sini tiap orang bisa dikasih tag (misalnya liburan, properti, golf) dan catatan, terus nanti tinggal dicari.
 
-Live: https://zenstudioff10.github.io/simpul/
+Bisa dicoba di https://zenstudioff10.github.io/simpul/
 
-## Fitur
+## Isinya apa aja
 
-- Tambah kontak dengan nama, pekerjaan, kota, nomor HP, dan foto
-- Beri satu atau beberapa tag untuk setiap kontak
-- Atur status: prospek, tertarik, atau klien
-- Simpan siapa yang mengenalkan kamu ke orang itu
-- Tulis jurnal untuk setiap kontak, lengkap dengan tanggal
-- Tampilkan orang yang sudah lebih dari 30 hari tidak disapa
-- Cari berdasarkan nama, tag, atau catatan
-- Ekspor dan impor data dalam bentuk file JSON
+- Data kontak: nama, pekerjaan, kota, nomor HP, foto
+- Tag, satu orang boleh punya banyak
+- Status prospek / tertarik / klien
+- Dikenalin sama siapa
+- Jurnal per orang, ada tanggalnya
+- Daftar orang yang udah lebih dari 30 hari belum disapa
+- Pencarian nama, tag sama catatan
+- Ekspor dan impor data (JSON)
 
-## Cara kerja
+## Catatan
 
-Hanya pakai HTML, CSS, dan JavaScript. Tanpa framework, tidak perlu install apa pun. Data disimpan di browser dengan localStorage, jadi tidak perlu login dan tidak ada data yang dikirim ke server. Karena itu, data di satu browser tidak akan muncul di browser lain. Pakai tombol Ekspor untuk membuat cadangan.
+Dibuat pakai HTML, CSS sama JavaScript biasa. Datanya disimpen di localStorage browser, jadi nggak ada login dan nggak ke server mana-mana.
 
-## File
+Kekurangannya, data cuma ada di browser yang dipakai. Kalau ganti laptop atau hapus data browser, datanya hilang. Makanya rajin-rajin Ekspor buat backup.
 
-```
-index.html      halaman depan
-script.js       script halaman depan
-app.html        aplikasi
-app.js          script aplikasi
-style.css       style untuk kedua halaman
-simpulLogo.png  logo
-```
+## Cara jalanin
 
-## Menjalankan
-
-Cukup buka `index.html` di browser. Atau jalankan server lokal di folder ini:
+Buka `index.html` langsung di browser juga bisa. Kalau mau pakai server lokal:
 
 ```bash
 python3 -m http.server 5520
 ```
 
-lalu buka http://localhost:5520
+terus buka http://localhost:5520
 
-## Kredit
+## Struktur file
 
-Foto dari Unsplash. Foto bumi dari NASA (Apollo 17).
+```
+index.html      halaman depan
+script.js       script halaman depan
+app.html        aplikasinya
+app.js          script aplikasi
+style.css       style dua halaman
+simpulLogo.png  logo
+```
+
+Foto dari Unsplash, foto bumi dari NASA (Apollo 17).
