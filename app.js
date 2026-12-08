@@ -1,0 +1,1116 @@
+const STORAGE_KEY = 'simpulData';
+const REMIND_DAYS = 30;
+const MAX_REMINDER = 6;
+const DAY_MS = 86400000;
+const CLOSE_TEXT = ['', 'Baru kenal', 'Kenal baik', 'Dekat'];
+const MONTH_NAME = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const TAG_COLOR = ['#2a9d8f', '#1f6f66', '#14213d', '#3d5a80', '#7a8ca3', '#ff6b4a'];
+const STATUS_TEXT = {
+    'prospek': 'Prospek',
+    'tertarik': 'Tertarik',
+    'klien': 'Klien',
+};
+const PHOTO_SIZE = '?w=200&h=200&fit=crop&crop=faces&q=75';
+const SAMPLE_PHOTO = {
+    'k1': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d',
+    'k2': 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2',
+    'k3': 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7',
+    'k4': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb',
+    'k5': 'https://images.unsplash.com/photo-1595152772835-219674b2a8a6',
+    'k6': 'https://images.unsplash.com/photo-1548142813-c348350df52b',
+    'k7': 'https://images.unsplash.com/photo-1618077360395-f3068be8e001',
+    'k8': 'https://images.unsplash.com/photo-1544725176-7c40e5a71c5e',
+    'k9': 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d',
+    'k10': 'https://images.unsplash.com/photo-1557862921-37829c790f19',
+};
+
+let appData = null;
+let currentTag = '';
+let searchText = '';
+let currentStatus = '';
+let openedContact = '';
+let editingContact = '';
+let chosenColor = TAG_COLOR[0];
+
+function makeSampleData() {
+    return {
+        tags: [
+            { id: 'tLiburan', name: 'liburan', color: '#2a9d8f' },
+            { id: 'tProperti', name: 'properti', color: '#3d5a80' },
+            { id: 'tKuliner', name: 'kuliner', color: '#7a8ca3' },
+            { id: 'tUsaha', name: 'pemilik usaha', color: '#ff6b4a' },
+            { id: 'tGolf', name: 'golf', color: '#1f6f66' },
+            { id: 'tKesehatan', name: 'kesehatan', color: '#2a9d8f' },
+        ],
+        contacts: [
+            {
+                id: 'k1', name: 'Dimas Saputra', job: 'Manajer bank', city: 'Jakarta', phone: '0812 3345 1100',
+                via: '', closeness: 3, status: 'klien', tags: ['tGolf', 'tProperti'],
+                notes: 'Teman kuliah. Main golf tiap Sabtu pagi di Pondok Indah. Banyak kenal nasabah prioritas.',
+                journal: [{ date: daysAgoText(4), text: 'Makan siang, cerita soal nasabah yang cari apartemen di BSD.' }],
+            },
+            {
+                id: 'k2', name: 'Rina Anggraini', job: 'Dokter gigi', city: 'Jakarta', phone: '0813 2210 4477',
+                via: 'k1', closeness: 2, status: 'tertarik', tags: ['tLiburan', 'tKesehatan'],
+                notes: 'Suka trip ke Jepang tiap akhir tahun. Sedang cari asuransi perjalanan untuk keluarga.',
+                journal: [{ date: daysAgoText(41), text: 'Kenalan di acara ulang tahun Dimas.' }],
+            },
+            {
+                id: 'k3', name: 'Michael Kurniawan', job: 'Pemilik showroom mobil', city: 'Surabaya', phone: '0811 3030 5521',
+                via: '', closeness: 2, status: 'prospek', tags: ['tUsaha', 'tGolf'],
+                notes: 'Punya tiga showroom. Tertarik buka cabang di Malang.',
+                journal: [{ date: daysAgoText(12), text: 'Telepon, minta dikabari kalau ada ruko di Malang.' }],
+            },
+            {
+                id: 'k4', name: 'Yuliana Tan', job: 'Pemilik agen travel', city: 'Bandung', phone: '0822 1100 9087',
+                via: 'k2', closeness: 3, status: 'klien', tags: ['tLiburan', 'tUsaha'],
+                notes: 'Paket tur Eropa dan Korea. Bisa jadi perantara ke pelanggan yang suka jalan-jalan.',
+                journal: [{ date: daysAgoText(2), text: 'Kirim katalog paket tahun baru.' }],
+            },
+            {
+                id: 'k5', name: 'Bagus Wicaksono', job: 'Chef dan pemilik resto', city: 'Yogyakarta', phone: '0857 4412 3001',
+                via: '', closeness: 1, status: 'prospek', tags: ['tKuliner', 'tUsaha'],
+                notes: 'Resto masakan Jawa modern. Sedang cari pemasok bahan organik.',
+                journal: [{ date: daysAgoText(55), text: 'Ketemu di pameran UMKM.' }],
+            },
+            {
+                id: 'k6', name: 'Lestari Hapsari', job: 'Agen properti', city: 'Tangerang', phone: '0878 6650 2234',
+                via: 'k1', closeness: 2, status: 'tertarik', tags: ['tProperti'],
+                notes: 'Pegang listing rumah di BSD dan Gading Serpong.',
+                journal: [{ date: daysAgoText(18), text: 'Tanya soal komisi kalau saya bawa pembeli.' }],
+            },
+            {
+                id: 'k7', name: 'Hendra Gunawan', job: 'Direktur pabrik garmen', city: 'Bandung', phone: '0812 9090 1212',
+                via: 'k4', closeness: 1, status: 'prospek', tags: ['tUsaha', 'tLiburan'],
+                notes: 'Ajak keluarga liburan dua kali setahun. Lebih suka dihubungi lewat WhatsApp.',
+                journal: [{ date: daysAgoText(70), text: 'Dikenalkan Yuliana saat ia pesan tur ke Korea.' }],
+            },
+            {
+                id: 'k8', name: 'Sinta Maharani', job: 'Food blogger', city: 'Jakarta', phone: '0819 4545 7788',
+                via: '', closeness: 2, status: 'tertarik', tags: ['tKuliner', 'tLiburan'],
+                notes: 'Pengikut Instagram sekitar 80 ribu. Suka review kafe di Bali.',
+                journal: [{ date: daysAgoText(9), text: 'Diskusi kerja sama review produk.' }],
+            },
+            {
+                id: 'k9', name: 'Andreas Wijaya', job: 'Pemilik klinik fisioterapi', city: 'Semarang', phone: '0815 7788 3321',
+                via: 'k2', closeness: 1, status: 'prospek', tags: ['tKesehatan', 'tUsaha'],
+                notes: 'Mau menambah alat terapi baru tahun depan.',
+                journal: [{ date: daysAgoText(36), text: 'Ngobrol singkat di seminar kesehatan.' }],
+            },
+            {
+                id: 'k10', name: 'Fajar Nugroho', job: 'Developer perumahan', city: 'Malang', phone: '0813 1122 6655',
+                via: 'k3', closeness: 2, status: 'klien', tags: ['tProperti', 'tGolf'],
+                notes: 'Proyek cluster baru di Batu. Hobi golf, kenal baik dengan Michael.',
+                journal: [{ date: daysAgoText(22), text: 'Lihat lokasi proyek di Batu.' }],
+            },
+        ],
+    };
+}
+
+function startApp() {
+    loadData();
+
+    document.querySelector('.searchInput').addEventListener('input', typeSearch);
+    document.querySelector('.clearSearchButton').addEventListener('click', clearSearch);
+    document.querySelector('.openContactButton').addEventListener('click', openNewContact);
+    document.querySelector('.openTagButton').addEventListener('click', openTagModal);
+    document.querySelector('.saveContactButton').addEventListener('click', saveContact);
+    document.querySelector('.newTagButton').addEventListener('click', addTagFromForm);
+    document.querySelector('.saveTagButton').addEventListener('click', addTagFromManager);
+    document.querySelector('.exportButton').addEventListener('click', exportData);
+    document.querySelector('.importButton').addEventListener('click', chooseImportFile);
+    document.querySelector('.importInput').addEventListener('change', importData);
+    document.querySelector('.detailBackground').addEventListener('click', closeDetail);
+    document.addEventListener('keydown', pressEscape);
+
+    const allStatusTab = document.querySelectorAll('.statusTab');
+    for (let index = 0; index < allStatusTab.length; index++) {
+        allStatusTab[index].addEventListener('click', chooseStatus);
+    }
+
+    const allModal = document.querySelectorAll('.modalBackground');
+    for (let index = 0; index < allModal.length; index++) {
+        allModal[index].addEventListener('click', closeModal);
+    }
+
+    makeColorChoice();
+    showEverything();
+}
+
+function loadData() {
+    const savedData = localStorage.getItem(STORAGE_KEY);
+
+    if (savedData === null) {
+        appData = makeSampleData();
+    }
+    else {
+        appData = JSON.parse(savedData);
+    }
+
+    fixData();
+    saveData();
+}
+
+function fixData() {
+    for (let index = 0; index < appData.contacts.length; index++) {
+        if (STATUS_TEXT[appData.contacts[index].status] === undefined) {
+            appData.contacts[index].status = 'prospek';
+        }
+
+        if (appData.contacts[index].photo === undefined) {
+            const samplePhoto = SAMPLE_PHOTO[appData.contacts[index].id];
+            appData.contacts[index].photo = samplePhoto === undefined ? '' : samplePhoto + PHOTO_SIZE;
+        }
+    }
+}
+
+function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+}
+
+function makeId(prefix) {
+    return `${prefix}${Date.now()}${Math.floor(Math.random() * 1000)}`;
+}
+
+function makeElement(tagName, className, text) {
+    const element = document.createElement(tagName);
+
+    if (className !== '') {
+        element.className = className;
+    }
+    if (text !== undefined) {
+        element.textContent = text;
+    }
+    return element;
+}
+
+function todayText() {
+    return daysAgoText(0);
+}
+
+function daysAgoText(totalDays) {
+    const date = new Date(Date.now() - totalDays * DAY_MS);
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+}
+
+function daysSince(dateText) {
+    const date = new Date(`${dateText}T00:00:00`);
+    const today = new Date(`${todayText()}T00:00:00`);
+    return Math.round((today - date) / DAY_MS);
+}
+
+function formatDate(dateText) {
+    const part = dateText.split('-');
+    return `${Number(part[2])} ${MONTH_NAME[Number(part[1]) - 1]} ${part[0]}`;
+}
+
+function getInitial(name) {
+    const word = name.trim().split(' ');
+
+    if (word.length === 1) {
+        return word[0].substring(0, 2).toUpperCase();
+    }
+    return (word[0][0] + word[word.length - 1][0]).toUpperCase();
+}
+
+function makeAvatar(tagName, className, contact) {
+    const avatar = makeElement(tagName, className, getInitial(contact.name));
+
+    if (contact.photo !== '') {
+        const avatarImage = makeElement('img', 'avatarImage');
+        avatarImage.src = contact.photo;
+        avatarImage.alt = contact.name;
+        avatarImage.addEventListener('error', removePhoto);
+        avatar.appendChild(avatarImage);
+    }
+    return avatar;
+}
+
+function removePhoto() {
+    event.currentTarget.remove();
+}
+
+function findContact(contactId) {
+    for (let index = 0; index < appData.contacts.length; index++) {
+        if (appData.contacts[index].id === contactId) {
+            return appData.contacts[index];
+        }
+    }
+    return null;
+}
+
+function findTag(tagId) {
+    for (let index = 0; index < appData.tags.length; index++) {
+        if (appData.tags[index].id === tagId) {
+            return appData.tags[index];
+        }
+    }
+    return null;
+}
+
+function countTag(tagId) {
+    let total = 0;
+
+    for (let index = 0; index < appData.contacts.length; index++) {
+        if (appData.contacts[index].tags.indexOf(tagId) !== -1) {
+            total++;
+        }
+    }
+    return total;
+}
+
+function lastContactDate(contact) {
+    let lastDate = '';
+
+    for (let index = 0; index < contact.journal.length; index++) {
+        if (contact.journal[index].date > lastDate) {
+            lastDate = contact.journal[index].date;
+        }
+    }
+    return lastDate;
+}
+
+function lastContactText(contact) {
+    const lastDate = lastContactDate(contact);
+
+    if (lastDate === '') {
+        return 'Belum ada jurnal';
+    }
+
+    const totalDays = daysSince(lastDate);
+    if (totalDays <= 0) {
+        return 'Disapa hari ini';
+    }
+    return `Disapa ${totalDays} hari lalu`;
+}
+
+function getScore(contact) {
+    if (currentTag !== '' && contact.tags.indexOf(currentTag) === -1) {
+        return 0;
+    }
+    if (currentStatus !== '' && contact.status !== currentStatus) {
+        return 0;
+    }
+    if (searchText === '') {
+        return 1;
+    }
+
+    const allWord = searchText.toLowerCase().split(' ');
+    let score = 0;
+
+    for (let index = 0; index < allWord.length; index++) {
+        const word = allWord[index];
+        if (word === '') {
+            continue;
+        }
+
+        let wordScore = 0;
+        for (let i = 0; i < contact.tags.length; i++) {
+            const tag = findTag(contact.tags[i]);
+            if (tag !== null && tag.name.toLowerCase().indexOf(word) !== -1) {
+                wordScore += 3;
+            }
+        }
+        if (contact.notes.toLowerCase().indexOf(word) !== -1) {
+            wordScore += 2;
+        }
+        for (let i = 0; i < contact.journal.length; i++) {
+            if (contact.journal[i].text.toLowerCase().indexOf(word) !== -1) {
+                wordScore += 1;
+            }
+        }
+        if (contact.name.toLowerCase().indexOf(word) !== -1) {
+            wordScore += 2;
+        }
+        if (`${contact.job} ${contact.city}`.toLowerCase().indexOf(word) !== -1) {
+            wordScore += 1;
+        }
+
+        if (wordScore === 0) {
+            return 0;
+        }
+        score += wordScore;
+    }
+    return score;
+}
+
+function getMatchList() {
+    const matchList = [];
+
+    for (let index = 0; index < appData.contacts.length; index++) {
+        const score = getScore(appData.contacts[index]);
+        if (score > 0) {
+            matchList.push({ contact: appData.contacts[index], score: score });
+        }
+    }
+
+    matchList.sort((first, second) => second.score - first.score);
+    return matchList;
+}
+
+function showEverything() {
+    showTagFilter();
+    showReminder();
+    showStats();
+    showResultInfo();
+    showList();
+}
+
+function showStats() {
+    let totalProspek = 0;
+    let totalKlien = 0;
+    let totalSapa = 0;
+
+    for (let index = 0; index < appData.contacts.length; index++) {
+        const contact = appData.contacts[index];
+        const lastDate = lastContactDate(contact);
+
+        if (contact.status === 'klien') {
+            totalKlien++;
+        }
+        else {
+            totalProspek++;
+        }
+        if (lastDate === '' || daysSince(lastDate) > REMIND_DAYS) {
+            totalSapa++;
+        }
+    }
+
+    document.querySelector('.totalStat').textContent = appData.contacts.length;
+    document.querySelector('.prospekStat').textContent = totalProspek;
+    document.querySelector('.klienStat').textContent = totalKlien;
+    document.querySelector('.sapaStat').textContent = totalSapa;
+}
+
+function showTagFilter() {
+    const tagFilterDiv = document.querySelector('.tagFilterDiv');
+    tagFilterDiv.innerHTML = '';
+
+    const allButton = makeElement('button', 'tagFilter', '');
+    allButton.setAttribute('data-tag', '');
+    allButton.appendChild(makeElement('span', 'tagFilterName', 'Semua orang'));
+    allButton.appendChild(makeElement('span', 'tagFilterCount', appData.contacts.length));
+    allButton.addEventListener('click', chooseTag);
+    if (currentTag === '') {
+        allButton.classList.add('activeTag');
+    }
+    tagFilterDiv.appendChild(allButton);
+
+    for (let index = 0; index < appData.tags.length; index++) {
+        const tag = appData.tags[index];
+        const tagButton = makeElement('button', 'tagFilter', '');
+        const tagDot = makeElement('span', 'tagDot', '');
+
+        tagDot.style.backgroundColor = tag.color;
+        tagButton.setAttribute('data-tag', tag.id);
+        tagButton.appendChild(tagDot);
+        tagButton.appendChild(makeElement('span', 'tagFilterName', tag.name));
+        tagButton.appendChild(makeElement('span', 'tagFilterCount', countTag(tag.id)));
+        tagButton.addEventListener('click', chooseTag);
+
+        if (currentTag === tag.id) {
+            tagButton.classList.add('activeTag');
+        }
+        tagFilterDiv.appendChild(tagButton);
+    }
+}
+
+function showReminder() {
+    const reminderDiv = document.querySelector('.reminderDiv');
+    const reminderList = [];
+    reminderDiv.innerHTML = '';
+
+    for (let index = 0; index < appData.contacts.length; index++) {
+        const contact = appData.contacts[index];
+        const lastDate = lastContactDate(contact);
+        const totalDays = lastDate === '' ? 999 : daysSince(lastDate);
+
+        if (totalDays > REMIND_DAYS) {
+            reminderList.push({ contact: contact, totalDays: totalDays });
+        }
+    }
+
+    if (reminderList.length === 0) {
+        reminderDiv.appendChild(makeElement('p', 'emptyText', 'Semua kenalan sudah disapa bulan ini.'));
+        return;
+    }
+
+    reminderList.sort((first, second) => second.totalDays - first.totalDays);
+
+    for (let index = 0; index < reminderList.length && index < MAX_REMINDER; index++) {
+        const contact = reminderList[index].contact;
+        const reminderItem = makeElement('button', 'reminderItem', '');
+        const dayText = reminderList[index].totalDays === 999 ? 'belum pernah' : `${reminderList[index].totalDays} hari`;
+
+        reminderItem.setAttribute('data-contact', contact.id);
+        reminderItem.appendChild(makeAvatar('span', 'miniInitial', contact));
+        reminderItem.appendChild(makeElement('span', 'reminderName', contact.name));
+        reminderItem.appendChild(makeElement('span', 'reminderDays', dayText));
+        reminderItem.addEventListener('click', clickContact);
+        reminderDiv.appendChild(reminderItem);
+    }
+}
+
+function showResultInfo() {
+    const resultInfo = document.querySelector('.resultInfo');
+    const totalMatch = getMatchList().length;
+    const tag = findTag(currentTag);
+    let filterText = '';
+
+    if (currentStatus !== '') {
+        filterText += ` berstatus ${STATUS_TEXT[currentStatus].toLowerCase()}`;
+    }
+
+    if (searchText !== '' && tag !== null) {
+        filterText += ` cocok dengan "${searchText}" di tag ${tag.name}`;
+    }
+    else if (searchText !== '') {
+        filterText += ` cocok dengan "${searchText}"`;
+    }
+    else if (tag !== null) {
+        filterText += ` dengan tag ${tag.name}`;
+    }
+
+    if (filterText === '') {
+        resultInfo.textContent = 'Klik nama untuk membuka catatan dan jurnalnya. Cari interest di kolom atas untuk menemukan calon pembeli.';
+    }
+    else {
+        resultInfo.textContent = `${totalMatch} orang${filterText}.`;
+    }
+}
+
+function showList() {
+    const listDiv = document.querySelector('.listDiv');
+    const matchList = getMatchList();
+    listDiv.innerHTML = '';
+
+    if (matchList.length === 0) {
+        listDiv.appendChild(makeElement('p', 'emptyText bigEmpty', 'Belum ada orang yang cocok. Coba kata lain, atau tambahkan tag ke kenalanmu.'));
+        return;
+    }
+
+    for (let index = 0; index < matchList.length; index++) {
+        const contact = matchList[index].contact;
+        const viaContact = findContact(contact.via);
+        const contactRow = makeElement('button', 'contactRow', '');
+        const rowPerson = makeElement('div', 'rowPerson', '');
+        const rowNameDiv = makeElement('div', '', '');
+        const rowLast = makeElement('div', 'rowLast', '');
+
+        rowNameDiv.appendChild(makeElement('div', 'rowName', contact.name));
+        rowNameDiv.appendChild(makeElement('div', 'rowJob', `${contact.job} · ${contact.city}`));
+        rowPerson.appendChild(makeAvatar('span', 'rowInitial', contact));
+        rowPerson.appendChild(rowNameDiv);
+
+        rowLast.appendChild(makeElement('div', '', lastContactText(contact)));
+        if (viaContact !== null) {
+            rowLast.appendChild(makeElement('div', 'viaText', `Lewat ${viaContact.name}`));
+        }
+
+        contactRow.appendChild(rowPerson);
+        contactRow.appendChild(makeTagChipDiv(contact.tags));
+        contactRow.appendChild(makeStatusBadge(contact.status));
+        contactRow.appendChild(rowLast);
+        contactRow.appendChild(makeElement('span', 'rowArrow', '→'));
+
+        contactRow.setAttribute('data-contact', contact.id);
+        contactRow.addEventListener('click', clickContact);
+        listDiv.appendChild(contactRow);
+    }
+}
+
+function makeStatusBadge(status) {
+    return makeElement('span', `statusBadge ${status}Badge`, STATUS_TEXT[status]);
+}
+
+function makeTagChipDiv(tagIdList) {
+    const tagChipDiv = makeElement('div', 'tagChipDiv', '');
+
+    for (let index = 0; index < tagIdList.length; index++) {
+        const tag = findTag(tagIdList[index]);
+        if (tag === null) {
+            continue;
+        }
+
+        const tagChip = makeElement('span', 'tagChip', tag.name);
+        tagChip.style.borderColor = tag.color;
+        tagChip.style.color = tag.color;
+        tagChipDiv.appendChild(tagChip);
+    }
+    return tagChipDiv;
+}
+
+function typeSearch() {
+    searchText = event.currentTarget.value.trim();
+    document.querySelector('.searchDiv').classList.toggle('filledSearch', searchText !== '');
+    showResultInfo();
+    showList();
+}
+
+function clearSearch() {
+    document.querySelector('.searchInput').value = '';
+    document.querySelector('.searchDiv').classList.remove('filledSearch');
+    searchText = '';
+    showResultInfo();
+    showList();
+}
+
+function chooseTag() {
+    const tagId = event.currentTarget.getAttribute('data-tag');
+
+    if (currentTag === tagId) {
+        currentTag = '';
+    }
+    else {
+        currentTag = tagId;
+    }
+    showEverything();
+}
+
+function chooseStatus() {
+    const allStatusTab = document.querySelectorAll('.statusTab');
+    currentStatus = event.currentTarget.getAttribute('data-status');
+
+    for (let index = 0; index < allStatusTab.length; index++) {
+        allStatusTab[index].classList.remove('activeStatus');
+    }
+    event.currentTarget.classList.add('activeStatus');
+
+    showResultInfo();
+    showList();
+}
+
+function clickContact() {
+    openDetail(event.currentTarget.getAttribute('data-contact'));
+}
+
+function openDetail(contactId) {
+    const contact = findContact(contactId);
+    const detailContent = document.querySelector('.detailContent');
+    const viaContact = findContact(contact.via);
+
+    openedContact = contactId;
+    detailContent.innerHTML = '';
+
+    const detailTop = makeElement('div', 'detailTop', '');
+    detailTop.appendChild(makeAvatar('div', 'detailInitial', contact));
+    detailTop.appendChild(makeStatusBadge(contact.status));
+    detailTop.appendChild(makeElement('div', 'closeLabel', CLOSE_TEXT[contact.closeness]));
+    detailContent.appendChild(detailTop);
+
+    detailContent.appendChild(makeElement('h2', 'detailName', contact.name));
+    detailContent.appendChild(makeElement('p', 'detailJob', `${contact.job} · ${contact.city}`));
+    if (contact.phone !== '') {
+        detailContent.appendChild(makeElement('p', 'detailPhone', contact.phone));
+    }
+    detailContent.appendChild(makeTagChipDiv(contact.tags));
+
+    const viaBox = makeElement('div', 'detailBox', '');
+    viaBox.appendChild(makeElement('div', 'detailLabel', 'JALUR PERANTARA'));
+    if (viaContact !== null) {
+        viaBox.appendChild(makeElement('p', 'detailSmall', 'Dikenalkan oleh'));
+        viaBox.appendChild(makePersonLink(viaContact));
+    }
+    else {
+        viaBox.appendChild(makeElement('p', 'detailSmall', 'Kenal langsung, tanpa perantara.'));
+    }
+
+    const introducedList = [];
+    for (let index = 0; index < appData.contacts.length; index++) {
+        if (appData.contacts[index].via === contactId) {
+            introducedList.push(appData.contacts[index]);
+        }
+    }
+    if (introducedList.length > 0) {
+        viaBox.appendChild(makeElement('p', 'detailSmall', 'Pernah mengenalkanmu ke'));
+        for (let index = 0; index < introducedList.length; index++) {
+            viaBox.appendChild(makePersonLink(introducedList[index]));
+        }
+    }
+    detailContent.appendChild(viaBox);
+
+    const noteBox = makeElement('div', 'detailBox', '');
+    noteBox.appendChild(makeElement('div', 'detailLabel', 'CATATAN'));
+    noteBox.appendChild(makeElement('p', 'detailNote', contact.notes === '' ? 'Belum ada catatan.' : contact.notes));
+    detailContent.appendChild(noteBox);
+
+    const journalBox = makeElement('div', 'detailBox', '');
+    journalBox.appendChild(makeElement('div', 'detailLabel', 'JURNAL'));
+
+    const journalForm = makeElement('div', 'journalForm', '');
+    const dateInput = makeElement('input', 'formInput journalDate', undefined);
+    const textInput = makeElement('textarea', 'formInput journalText', undefined);
+    const journalButton = makeElement('button', 'mainButton smallButton', 'Simpan Jurnal');
+
+    dateInput.type = 'date';
+    dateInput.value = todayText();
+    textInput.rows = 3;
+    textInput.placeholder = 'Apa yang kalian bicarakan hari ini?';
+    journalButton.addEventListener('click', addJournal);
+
+    journalForm.appendChild(dateInput);
+    journalForm.appendChild(textInput);
+    journalForm.appendChild(journalButton);
+    journalBox.appendChild(journalForm);
+    journalBox.appendChild(makeJournalList(contact));
+    detailContent.appendChild(journalBox);
+
+    const actionDiv = makeElement('div', 'detailAction', '');
+    const editButton = makeElement('button', 'lineButton smallButton', 'Ubah Data');
+    const deleteButton = makeElement('button', 'textButton', 'Hapus kontak');
+    editButton.addEventListener('click', openEditContact);
+    deleteButton.addEventListener('click', deleteContact);
+    actionDiv.appendChild(editButton);
+    actionDiv.appendChild(deleteButton);
+    detailContent.appendChild(actionDiv);
+
+    document.querySelector('.detailBackground').classList.add('showDetail');
+    document.querySelector('.detailPanel').scrollTop = 0;
+}
+
+function makePersonLink(contact) {
+    const personLink = makeElement('button', 'personLink', '');
+
+    personLink.setAttribute('data-contact', contact.id);
+    personLink.appendChild(makeAvatar('span', 'miniInitial', contact));
+    personLink.appendChild(makeElement('span', '', contact.name));
+    personLink.addEventListener('click', clickContact);
+    return personLink;
+}
+
+function makeJournalList(contact) {
+    const journalList = makeElement('div', 'journalList', '');
+    const sortedJournal = contact.journal.slice();
+
+    sortedJournal.sort((first, second) => (first.date < second.date ? 1 : -1));
+
+    if (sortedJournal.length === 0) {
+        journalList.appendChild(makeElement('p', 'emptyText', 'Belum ada jurnal. Tulis obrolan terakhir kalian.'));
+    }
+
+    for (let index = 0; index < sortedJournal.length; index++) {
+        const journalItem = makeElement('div', 'journalItem', '');
+        const journalTop = makeElement('div', 'journalTop', '');
+        const removeButton = makeElement('button', 'textButton', 'hapus');
+
+        removeButton.setAttribute('data-index', contact.journal.indexOf(sortedJournal[index]));
+        removeButton.addEventListener('click', deleteJournal);
+
+        journalTop.appendChild(makeElement('span', 'journalDateText', formatDate(sortedJournal[index].date)));
+        journalTop.appendChild(removeButton);
+        journalItem.appendChild(journalTop);
+        journalItem.appendChild(makeElement('p', 'journalItemText', sortedJournal[index].text));
+        journalList.appendChild(journalItem);
+    }
+    return journalList;
+}
+
+function addJournal() {
+    const contact = findContact(openedContact);
+    const dateValue = document.querySelector('.journalDate').value;
+    const textValue = document.querySelector('.journalText').value.trim();
+
+    if (textValue === '' || dateValue === '') {
+        document.querySelector('.journalText').focus();
+        return;
+    }
+
+    contact.journal.push({ date: dateValue, text: textValue });
+    saveData();
+    showEverything();
+    openDetail(openedContact);
+}
+
+function deleteJournal() {
+    const contact = findContact(openedContact);
+    const journalIndex = Number(event.currentTarget.getAttribute('data-index'));
+
+    if (confirm('Hapus catatan jurnal ini?')) {
+        contact.journal.splice(journalIndex, 1);
+        saveData();
+        showEverything();
+        openDetail(openedContact);
+    }
+}
+
+function closeDetail() {
+    const detailBackground = document.querySelector('.detailBackground');
+
+    if (event.target === detailBackground || event.target.classList.contains('closeDetailButton') || event.type === 'keydown') {
+        detailBackground.classList.remove('showDetail');
+        openedContact = '';
+    }
+}
+
+function deleteContact() {
+    const contact = findContact(openedContact);
+
+    if (!confirm(`Hapus ${contact.name} beserta semua jurnalnya?`)) {
+        return;
+    }
+
+    for (let index = 0; index < appData.contacts.length; index++) {
+        if (appData.contacts[index].via === contact.id) {
+            appData.contacts[index].via = '';
+        }
+    }
+    appData.contacts.splice(appData.contacts.indexOf(contact), 1);
+    saveData();
+
+    document.querySelector('.detailBackground').classList.remove('showDetail');
+    openedContact = '';
+    showEverything();
+}
+
+function openNewContact() {
+    editingContact = '';
+    document.querySelector('.contactModal .modalTitle').textContent = 'Tambah kontak';
+    document.querySelector('.nameInput').value = '';
+    document.querySelector('.jobInput').value = '';
+    document.querySelector('.cityInput').value = '';
+    document.querySelector('.phoneInput').value = '';
+    document.querySelector('.photoInput').value = '';
+    document.querySelector('.closeInput').value = '1';
+    document.querySelector('.statusInput').value = 'prospek';
+    document.querySelector('.noteInput').value = '';
+
+    makeViaOption('');
+    makeTagChoice([]);
+    openModal('.contactModal');
+}
+
+function openEditContact() {
+    const contact = findContact(openedContact);
+
+    editingContact = contact.id;
+    document.querySelector('.contactModal .modalTitle').textContent = 'Ubah data kontak';
+    document.querySelector('.nameInput').value = contact.name;
+    document.querySelector('.jobInput').value = contact.job;
+    document.querySelector('.cityInput').value = contact.city;
+    document.querySelector('.phoneInput').value = contact.phone;
+    document.querySelector('.photoInput').value = contact.photo;
+    document.querySelector('.closeInput').value = String(contact.closeness);
+    document.querySelector('.statusInput').value = contact.status;
+    document.querySelector('.noteInput').value = contact.notes;
+
+    makeViaOption(contact.via);
+    makeTagChoice(contact.tags);
+    document.querySelector('.detailBackground').classList.remove('showDetail');
+    openModal('.contactModal');
+}
+
+function makeViaOption(selectedId) {
+    const viaInput = document.querySelector('.viaInput');
+    viaInput.innerHTML = '';
+
+    const emptyOption = makeElement('option', '', 'Kenal langsung');
+    emptyOption.value = '';
+    viaInput.appendChild(emptyOption);
+
+    for (let index = 0; index < appData.contacts.length; index++) {
+        const contact = appData.contacts[index];
+        if (contact.id === editingContact) {
+            continue;
+        }
+
+        const option = makeElement('option', '', contact.name);
+        option.value = contact.id;
+        viaInput.appendChild(option);
+    }
+    viaInput.value = selectedId;
+}
+
+function makeTagChoice(checkedList) {
+    const tagChoiceDiv = document.querySelector('.tagChoiceDiv');
+    tagChoiceDiv.innerHTML = '';
+
+    for (let index = 0; index < appData.tags.length; index++) {
+        const tag = appData.tags[index];
+        const tagChoice = makeElement('label', 'tagChoice', '');
+        const checkBox = makeElement('input', '', undefined);
+
+        checkBox.type = 'checkbox';
+        checkBox.value = tag.id;
+        checkBox.checked = checkedList.indexOf(tag.id) !== -1;
+        checkBox.addEventListener('change', changeTagChoice);
+        tagChoice.style.borderColor = tag.color;
+        tagChoice.setAttribute('data-color', tag.color);
+        tagChoice.appendChild(checkBox);
+        tagChoice.appendChild(makeElement('span', '', tag.name));
+        tagChoiceDiv.appendChild(tagChoice);
+        paintTagChoice(tagChoice);
+    }
+}
+
+function changeTagChoice() {
+    paintTagChoice(event.currentTarget.parentElement);
+}
+
+function paintTagChoice(tagChoice) {
+    const tagColor = tagChoice.getAttribute('data-color');
+
+    if (tagChoice.querySelector('input').checked) {
+        tagChoice.style.backgroundColor = tagColor;
+        tagChoice.style.color = '#ffffff';
+    }
+    else {
+        tagChoice.style.backgroundColor = 'transparent';
+        tagChoice.style.color = tagColor;
+    }
+}
+
+function getCheckedTag() {
+    const allCheckBox = document.querySelectorAll('.tagChoiceDiv input');
+    const checkedList = [];
+
+    for (let index = 0; index < allCheckBox.length; index++) {
+        if (allCheckBox[index].checked) {
+            checkedList.push(allCheckBox[index].value);
+        }
+    }
+    return checkedList;
+}
+
+function createTag(tagName, tagColor) {
+    const cleanName = tagName.trim().toLowerCase();
+
+    if (cleanName === '') {
+        return 'Nama tag masih kosong.';
+    }
+    for (let index = 0; index < appData.tags.length; index++) {
+        if (appData.tags[index].name === cleanName) {
+            return `Tag "${cleanName}" sudah ada.`;
+        }
+    }
+
+    appData.tags.push({ id: makeId('t'), name: cleanName, color: tagColor });
+    saveData();
+    return '';
+}
+
+function addTagFromForm() {
+    const newTagInput = document.querySelector('.newTagInput');
+    const checkedList = getCheckedTag();
+    const tagColor = TAG_COLOR[appData.tags.length % TAG_COLOR.length];
+    const warning = createTag(newTagInput.value, tagColor);
+
+    document.querySelector('.formWarning').textContent = warning;
+    if (warning !== '') {
+        return;
+    }
+
+    checkedList.push(appData.tags[appData.tags.length - 1].id);
+    newTagInput.value = '';
+    makeTagChoice(checkedList);
+    showTagFilter();
+}
+
+function saveContact() {
+    const nameValue = document.querySelector('.nameInput').value.trim();
+
+    if (nameValue === '') {
+        document.querySelector('.formWarning').textContent = 'Nama wajib diisi.';
+        document.querySelector('.nameInput').focus();
+        return;
+    }
+
+    let contact = findContact(editingContact);
+    if (contact === null) {
+        contact = { id: makeId('k'), journal: [] };
+        appData.contacts.push(contact);
+    }
+
+    contact.name = nameValue;
+    contact.job = document.querySelector('.jobInput').value.trim();
+    contact.city = document.querySelector('.cityInput').value.trim();
+    contact.phone = document.querySelector('.phoneInput').value.trim();
+    contact.photo = document.querySelector('.photoInput').value.trim();
+    contact.via = document.querySelector('.viaInput').value;
+    contact.closeness = Number(document.querySelector('.closeInput').value);
+    contact.status = document.querySelector('.statusInput').value;
+    contact.tags = getCheckedTag();
+    contact.notes = document.querySelector('.noteInput').value.trim();
+
+    saveData();
+    closeAllModal();
+    showEverything();
+    openDetail(contact.id);
+}
+
+function openTagModal() {
+    document.querySelector('.tagNameInput').value = '';
+    document.querySelector('.tagWarning').textContent = '';
+    showTagManager();
+    openModal('.tagModal');
+}
+
+function makeColorChoice() {
+    const colorChoiceDiv = document.querySelector('.colorChoiceDiv');
+
+    for (let index = 0; index < TAG_COLOR.length; index++) {
+        const colorButton = makeElement('button', 'colorButton', '');
+        colorButton.style.backgroundColor = TAG_COLOR[index];
+        colorButton.setAttribute('data-color', TAG_COLOR[index]);
+        colorButton.addEventListener('click', chooseColor);
+
+        if (index === 0) {
+            colorButton.classList.add('activeColor');
+        }
+        colorChoiceDiv.appendChild(colorButton);
+    }
+}
+
+function chooseColor() {
+    const allColorButton = document.querySelectorAll('.colorButton');
+
+    for (let index = 0; index < allColorButton.length; index++) {
+        allColorButton[index].classList.remove('activeColor');
+    }
+    event.currentTarget.classList.add('activeColor');
+    chosenColor = event.currentTarget.getAttribute('data-color');
+}
+
+function showTagManager() {
+    const tagManageDiv = document.querySelector('.tagManageDiv');
+    tagManageDiv.innerHTML = '';
+
+    for (let index = 0; index < appData.tags.length; index++) {
+        const tag = appData.tags[index];
+        const tagRow = makeElement('div', 'tagRow', '');
+        const tagDot = makeElement('span', 'tagDot', '');
+        const removeButton = makeElement('button', 'textButton', 'hapus');
+
+        tagDot.style.backgroundColor = tag.color;
+        removeButton.setAttribute('data-tag', tag.id);
+        removeButton.addEventListener('click', deleteTag);
+
+        tagRow.appendChild(tagDot);
+        tagRow.appendChild(makeElement('span', 'tagRowName', tag.name));
+        tagRow.appendChild(makeElement('span', 'tagRowCount', `${countTag(tag.id)} orang`));
+        tagRow.appendChild(removeButton);
+        tagManageDiv.appendChild(tagRow);
+    }
+}
+
+function addTagFromManager() {
+    const tagNameInput = document.querySelector('.tagNameInput');
+    const warning = createTag(tagNameInput.value, chosenColor);
+
+    document.querySelector('.tagWarning').textContent = warning;
+    if (warning === '') {
+        tagNameInput.value = '';
+        showTagManager();
+        showTagFilter();
+    }
+}
+
+function deleteTag() {
+    const tagId = event.currentTarget.getAttribute('data-tag');
+    const tag = findTag(tagId);
+
+    if (!confirm(`Hapus tag "${tag.name}"? Tag ini akan dilepas dari ${countTag(tagId)} orang.`)) {
+        return;
+    }
+
+    for (let index = 0; index < appData.contacts.length; index++) {
+        const tagIndex = appData.contacts[index].tags.indexOf(tagId);
+        if (tagIndex !== -1) {
+            appData.contacts[index].tags.splice(tagIndex, 1);
+        }
+    }
+    appData.tags.splice(appData.tags.indexOf(tag), 1);
+
+    if (currentTag === tagId) {
+        currentTag = '';
+    }
+    saveData();
+    showTagManager();
+    showEverything();
+}
+
+function openModal(modalName) {
+    document.querySelector('.formWarning').textContent = '';
+    document.querySelector(modalName).classList.add('showModal');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    if (event.target === event.currentTarget || event.target.classList.contains('closeModalButton')) {
+        closeAllModal();
+    }
+}
+
+function closeAllModal() {
+    const allModal = document.querySelectorAll('.modalBackground');
+
+    for (let index = 0; index < allModal.length; index++) {
+        allModal[index].classList.remove('showModal');
+    }
+    document.body.style.overflow = '';
+}
+
+function pressEscape() {
+    if (event.key !== 'Escape') {
+        return;
+    }
+
+    if (document.querySelector('.showModal') !== null) {
+        closeAllModal();
+    }
+    else {
+        closeDetail();
+    }
+}
+
+function exportData() {
+    const fileData = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+    const downloadLink = document.createElement('a');
+
+    downloadLink.href = URL.createObjectURL(fileData);
+    downloadLink.download = `simpul-${todayText()}.json`;
+    downloadLink.click();
+    URL.revokeObjectURL(downloadLink.href);
+}
+
+function chooseImportFile() {
+    document.querySelector('.importInput').click();
+}
+
+function importData() {
+    const chosenFile = event.currentTarget.files[0];
+    const fileReader = new FileReader();
+
+    if (chosenFile === undefined) {
+        return;
+    }
+
+    fileReader.addEventListener('load', () => {
+        let newData = null;
+
+        try {
+            newData = JSON.parse(fileReader.result);
+        }
+        catch (error) {
+            newData = null;
+        }
+
+        if (newData === null || !Array.isArray(newData.contacts) || !Array.isArray(newData.tags)) {
+            alert('File tidak bisa dibaca. Pastikan file berasal dari tombol Ekspor di Simpul.');
+            return;
+        }
+        if (confirm(`Ganti data sekarang dengan ${newData.contacts.length} kontak dari file ini?`)) {
+            appData = newData;
+            fixData();
+            currentTag = '';
+            saveData();
+            showEverything();
+        }
+    });
+
+    fileReader.readAsText(chosenFile);
+    event.currentTarget.value = '';
+}
+
+startApp();
