@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'simpulData';
 const REMIND_DAYS = 30;
 const MAX_REMINDER = 6;
+const NEVER_DAYS = 999;
 const DAY_MS = 86400000;
 const CLOSE_TEXT = ['', 'Baru kenal', 'Kenal baik', 'Dekat'];
 const MONTH_NAME = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -159,7 +160,11 @@ function fixData() {
 
         if (appData.contacts[index].photo === undefined) {
             const samplePhoto = SAMPLE_PHOTO[appData.contacts[index].id];
-            appData.contacts[index].photo = samplePhoto === undefined ? '' : samplePhoto + PHOTO_SIZE;
+            appData.contacts[index].photo = '';
+
+            if (samplePhoto !== undefined) {
+                appData.contacts[index].photo = samplePhoto + PHOTO_SIZE;
+            }
         }
     }
 }
@@ -336,6 +341,18 @@ function getScore(contact) {
     return score;
 }
 
+function sortDescending(list, key) {
+    for (let index = 0; index < list.length; index++) {
+        for (let i = 0; i < list.length - 1 - index; i++) {
+            if (list[i][key] < list[i + 1][key]) {
+                const tempItem = list[i];
+                list[i] = list[i + 1];
+                list[i + 1] = tempItem;
+            }
+        }
+    }
+}
+
 function getMatchList() {
     const matchList = [];
 
@@ -346,7 +363,7 @@ function getMatchList() {
         }
     }
 
-    matchList.sort((first, second) => second.score - first.score);
+    sortDescending(matchList, 'score');
     return matchList;
 }
 
@@ -425,7 +442,11 @@ function showReminder() {
     for (let index = 0; index < appData.contacts.length; index++) {
         const contact = appData.contacts[index];
         const lastDate = lastContactDate(contact);
-        const totalDays = lastDate === '' ? 999 : daysSince(lastDate);
+        let totalDays = NEVER_DAYS;
+
+        if (lastDate !== '') {
+            totalDays = daysSince(lastDate);
+        }
 
         if (totalDays > REMIND_DAYS) {
             reminderList.push({ contact: contact, totalDays: totalDays });
@@ -437,12 +458,16 @@ function showReminder() {
         return;
     }
 
-    reminderList.sort((first, second) => second.totalDays - first.totalDays);
+    sortDescending(reminderList, 'totalDays');
 
     for (let index = 0; index < reminderList.length && index < MAX_REMINDER; index++) {
         const contact = reminderList[index].contact;
         const reminderItem = makeElement('button', 'reminderItem', '');
-        const dayText = reminderList[index].totalDays === 999 ? 'belum pernah' : `${reminderList[index].totalDays} hari`;
+        let dayText = `${reminderList[index].totalDays} hari`;
+
+        if (reminderList[index].totalDays === NEVER_DAYS) {
+            dayText = 'belum pernah';
+        }
 
         reminderItem.setAttribute('data-contact', contact.id);
         reminderItem.appendChild(makeAvatar('span', 'miniInitial', contact));
@@ -632,8 +657,13 @@ function openDetail(contactId) {
     detailContent.appendChild(viaBox);
 
     const noteBox = makeElement('div', 'detailBox', '');
+    let noteText = contact.notes;
+
+    if (noteText === '') {
+        noteText = 'Belum ada catatan.';
+    }
     noteBox.appendChild(makeElement('div', 'detailLabel', 'CATATAN'));
-    noteBox.appendChild(makeElement('p', 'detailNote', contact.notes === '' ? 'Belum ada catatan.' : contact.notes));
+    noteBox.appendChild(makeElement('p', 'detailNote', noteText));
     detailContent.appendChild(noteBox);
 
     const journalBox = makeElement('div', 'detailBox', '');
@@ -684,7 +714,7 @@ function makeJournalList(contact) {
     const journalList = makeElement('div', 'journalList', '');
     const sortedJournal = contact.journal.slice();
 
-    sortedJournal.sort((first, second) => (first.date < second.date ? 1 : -1));
+    sortDescending(sortedJournal, 'date');
 
     if (sortedJournal.length === 0) {
         journalList.appendChild(makeElement('p', 'emptyText', 'Belum ada jurnal. Tulis obrolan terakhir kalian.'));
@@ -1086,31 +1116,32 @@ function importData() {
         return;
     }
 
-    fileReader.addEventListener('load', () => {
-        let newData = null;
-
-        try {
-            newData = JSON.parse(fileReader.result);
-        }
-        catch (error) {
-            newData = null;
-        }
-
-        if (newData === null || !Array.isArray(newData.contacts) || !Array.isArray(newData.tags)) {
-            alert('File tidak bisa dibaca. Pastikan file berasal dari tombol Ekspor di Simpul.');
-            return;
-        }
-        if (confirm(`Ganti data sekarang dengan ${newData.contacts.length} kontak dari file ini?`)) {
-            appData = newData;
-            fixData();
-            currentTag = '';
-            saveData();
-            showEverything();
-        }
-    });
-
+    fileReader.addEventListener('load', readImportFile);
     fileReader.readAsText(chosenFile);
     event.currentTarget.value = '';
+}
+
+function readImportFile() {
+    const fileText = event.currentTarget.result.trim();
+
+    if (fileText[0] !== '{' || fileText[fileText.length - 1] !== '}' || fileText.indexOf('"contacts"') === -1 || fileText.indexOf('"tags"') === -1) {
+        alert('File tidak bisa dibaca. Pastikan file berasal dari tombol Ekspor di Simpul.');
+        return;
+    }
+
+    const newData = JSON.parse(fileText);
+
+    if (!Array.isArray(newData.contacts) || !Array.isArray(newData.tags)) {
+        alert('File tidak bisa dibaca. Pastikan file berasal dari tombol Ekspor di Simpul.');
+        return;
+    }
+    if (confirm(`Ganti data sekarang dengan ${newData.contacts.length} kontak dari file ini?`)) {
+        appData = newData;
+        fixData();
+        currentTag = '';
+        saveData();
+        showEverything();
+    }
 }
 
 startApp();

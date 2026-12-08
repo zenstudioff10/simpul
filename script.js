@@ -125,9 +125,12 @@ function placeArc() {
     const outerSize = document.querySelector('.outerLine').offsetWidth;
     const allArcTag = document.querySelectorAll('.arcTag');
     const tagRadius = outerSize / 2 + TAG_GAP;
-    const arcStep = window.innerWidth < SMALL_SCREEN ? ARC_STEP_SMALL : ARC_STEP;
-
     const smallScreen = window.innerWidth < SMALL_SCREEN;
+    let arcStep = ARC_STEP;
+
+    if (smallScreen) {
+        arcStep = ARC_STEP_SMALL;
+    }
 
     for (let index = 0; index < allArcTag.length; index++) {
         const angle = (index - (allArcTag.length - 1) / 2) * arcStep;
@@ -154,7 +157,11 @@ function placeArc() {
 function moveDot() {
     const outerSize = document.querySelector('.outerLine').offsetWidth;
     const activeTag = document.querySelector('.activeArc');
-    const angle = activeTag === null ? 0 : activeTag.getAttribute('data-angle');
+    let angle = 0;
+
+    if (activeTag !== null) {
+        angle = activeTag.getAttribute('data-angle');
+    }
 
     document.querySelector('.arcDot').style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-${outerSize / 2}px)`;
     document.querySelector('.globeImage').style.transform = `scale(1.16) rotate(${-angle * GLOBE_TURN}deg)`;
