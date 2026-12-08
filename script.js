@@ -25,32 +25,32 @@ const interestData = {
     'kesehatan': {
         name: 'Kesehatan',
         people: ['RA', 'AW'],
-        text: 'Cocok untuk alat kesehatan, asuransi, dan klinik.',
+        text: 'Misalnya kalau kamu jual alat kesehatan atau asuransi.',
     },
     'kuliner': {
         name: 'Kuliner',
         people: ['BW', 'SM'],
-        text: 'Cocok untuk pemasok bahan, alat dapur, dan promosi resto.',
+        text: 'Pas untuk pemasok bahan dan alat dapur.',
     },
     'liburan': {
         name: 'Liburan',
         people: ['RA', 'YT', 'HG', 'SM'],
-        text: 'Cocok untuk paket tur, tiket pesawat, dan asuransi perjalanan.',
+        text: 'Orang yang bisa ditawari paket tur atau asuransi perjalanan.',
     },
     'properti': {
         name: 'Properti',
         people: ['DS', 'LH', 'FN'],
-        text: 'Cocok untuk rumah, ruko, apartemen, dan kredit properti.',
+        text: 'Calon pembeli rumah, ruko, atau apartemen.',
     },
     'golf': {
         name: 'Golf',
         people: ['DS', 'MK', 'FN'],
-        text: 'Cocok untuk keanggotaan klub, perlengkapan, dan acara relasi.',
+        text: 'Biasanya cocok untuk acara relasi dan keanggotaan klub.',
     },
     'usaha': {
         name: 'Pemilik Usaha',
         people: ['MK', 'YT', 'BW', 'HG', 'AW'],
-        text: 'Cocok untuk modal usaha, software kasir, dan jasa pemasaran.',
+        text: 'Bisa ditawari modal usaha, aplikasi kasir, atau jasa iklan.',
     },
 };
 

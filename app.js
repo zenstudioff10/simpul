@@ -499,7 +499,7 @@ function showResultInfo() {
     }
 
     if (filterText === '') {
-        resultInfo.textContent = 'Klik nama untuk membuka catatan dan jurnalnya. Cari interest di kolom atas untuk menemukan calon pembeli.';
+        resultInfo.textContent = 'Klik nama untuk lihat catatan dan jurnalnya.';
     }
     else {
         resultInfo.textContent = `${totalMatch} orang${filterText}.`;
