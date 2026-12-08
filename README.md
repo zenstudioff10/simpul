@@ -1,49 +1,47 @@
 # Simpul
 
-A small website for salespeople to keep track of the people they know.
+Website kecil untuk sales mencatat orang-orang yang mereka kenal.
 
-I made this because contacts on a phone are just a name and a number. When a client asks "do you know anyone who likes traveling?", it's hard to remember. In Simpul you give each person tags like liburan, properti or golf, write some notes about them, and search later when you need someone.
-
-The website is in Indonesian.
+Saya membuat ini karena kontak di HP cuma berisi nama dan nomor. Kalau ada klien yang tanya "kamu kenal orang yang suka jalan-jalan nggak?", susah mengingatnya. Di Simpul, setiap orang bisa diberi tag seperti liburan, properti, atau golf, ditambah catatan tentang mereka, lalu dicari lagi saat dibutuhkan.
 
 Live: https://zenstudioff10.github.io/simpul/
 
-## What it can do
+## Fitur
 
-- Add contacts with name, job, city, phone number and photo
-- Give each contact one or more tags
-- Set a status: prospek, tertarik or klien
-- Save who introduced you to that person
-- Write a journal for each contact with dates
-- Show people you haven't talked to in more than 30 days
-- Search by name, tag or notes
-- Export and import the data as a JSON file
+- Tambah kontak dengan nama, pekerjaan, kota, nomor HP, dan foto
+- Beri satu atau beberapa tag untuk setiap kontak
+- Atur status: prospek, tertarik, atau klien
+- Simpan siapa yang mengenalkan kamu ke orang itu
+- Tulis jurnal untuk setiap kontak, lengkap dengan tanggal
+- Tampilkan orang yang sudah lebih dari 30 hari tidak disapa
+- Cari berdasarkan nama, tag, atau catatan
+- Ekspor dan impor data dalam bentuk file JSON
 
-## How it works
+## Cara kerja
 
-Only HTML, CSS and JavaScript. No framework, nothing to install. The data is saved in the browser with localStorage, so there is no login and nothing is sent to a server. Because of that, data on one browser won't show up on another. Use Ekspor to make a backup.
+Hanya pakai HTML, CSS, dan JavaScript. Tanpa framework, tidak perlu install apa pun. Data disimpan di browser dengan localStorage, jadi tidak perlu login dan tidak ada data yang dikirim ke server. Karena itu, data di satu browser tidak akan muncul di browser lain. Pakai tombol Ekspor untuk membuat cadangan.
 
-## Files
+## File
 
 ```
-index.html      landing page
-script.js       landing page script
-app.html        the app
-app.js          app script
-style.css       style for both pages
+index.html      halaman depan
+script.js       script halaman depan
+app.html        aplikasi
+app.js          script aplikasi
+style.css       style untuk kedua halaman
 simpulLogo.png  logo
 ```
 
-## Run it
+## Menjalankan
 
-Just open `index.html` in the browser. Or run a local server in the folder:
+Cukup buka `index.html` di browser. Atau jalankan server lokal di folder ini:
 
 ```bash
 python3 -m http.server 5520
 ```
 
-and open http://localhost:5520
+lalu buka http://localhost:5520
 
-## Credits
+## Kredit
 
-Photos from Unsplash. Earth photo from NASA (Apollo 17).
+Foto dari Unsplash. Foto bumi dari NASA (Apollo 17).
