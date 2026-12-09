@@ -33,7 +33,7 @@ h1, h2, h3{
     font-weight: 600;
 }
 
-.sideLabel, .detailLabel, .formLabel, .listHead, .journalDateText, .statusBadge, .statusTab, .rowName, .mainButton, .lineButton{
+.detailLabel, .formLabel, .listHead, .journalDateText, .statusBadge, .statusTab, .rowName, .mainButton, .lineButton{
     font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -843,42 +843,165 @@ h1, h2, h3{
 }
 
 .appLayout{
-    display: flex;
-    gap: 32px;
-    padding: 112px 4% 50px 4%;
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 140px 4% 290px 4%;
 }
 
-.sideDiv{
-    position: sticky;
-    top: 112px;
-    width: 270px;
-    min-width: 270px;
-    height: calc(100vh - 140px);
-    overflow-y: auto;
+.viewPanel{
+    display: none;
 }
 
-.sideBox{
-    padding: 24px;
+.activeView{
+    display: block;
+    animation: viewAnimation 0.5s ease;
+}
+
+@keyframes viewAnimation{
+    0%{
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+.tagView .tagFilterDiv{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 30px;
+    margin-bottom: 24px;
+}
+
+.tagView .tagFilter{
+    padding: 20px 22px;
     background-color: #fbf8ef;
     border: 1px solid #ddd3bb;
-    border-radius: 20px;
-    margin-bottom: 14px;
+    border-radius: 14px;
+    font-size: 17px;
 }
 
-.sideLabel{
-    color: #1b1b1f;
-    font-weight: 600;
-    font-size: 24px;
-    margin-bottom: 10px;
+.tagView .activeTag{
+    background-color: #1b1b1f;
+    border-color: #1b1b1f;
+    color: #ffffff;
+}
+
+.sapaView .reminderDiv{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.sapaView .reminderItem{
+    padding: 14px 18px;
+    background-color: #fbf8ef;
+    border: 1px solid #ddd3bb;
+    border-radius: 14px;
+    font-size: 16px;
+}
+
+.dataView .dataButtonDiv{
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.sparkStat{
+    cursor: pointer;
+}
+
+.dialFade{
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 190px;
+    background: linear-gradient(180deg, rgba(245, 240, 225, 0) 0%, #f5f0e1 70%);
+    pointer-events: none;
+    z-index: 30;
+}
+
+.dialNav{
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    width: 420px;
+    height: 230px;
+    margin-left: -210px;
+    overflow: hidden;
+    z-index: 40;
+    touch-action: none;
+}
+
+.dialPointer{
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    background-color: #d9412b;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.dialWheel{
+    position: absolute;
+    top: 14px;
+    left: 10px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #fbf8ef 0, #fbf8ef 175px, rgba(251, 248, 239, 0) 176px), repeating-conic-gradient(#b9ad8f 0deg 0.6deg, #fbf8ef 0.6deg 6deg);
+    border: 1px solid #b9ad8f;
+    border-radius: 50%;
+    box-shadow: 0 -12px 40px rgba(27, 27, 31, 0.1);
+    transition: transform 0.8s cubic-bezier(0.65, -0.25, 0.3, 1.3);
+}
+
+.dialItem{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 6px 10px;
+    background: none;
+    border: none;
+    color: #8a8578;
     font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 21px;
+    white-space: nowrap;
+    transition: color 0.4s;
 }
 
-.sideHint{
-    color: #5b5850;
-    font-size: 13px;
-    line-height: 1.5;
-    margin: 0;
-    margin-bottom: 12px;
+.dialItem:hover{
+    color: #1b1b1f;
+}
+
+.activeDial{
+    color: #1b1b1f;
+}
+
+.activeDial::after{
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    width: 26px;
+    height: 2px;
+    margin-left: -13px;
+    background-color: #d9412b;
+}
+
+.dialCenter{
+    position: absolute;
+    left: 0;
+    bottom: 40px;
+    width: 100%;
+    color: #8a8578;
+    font-size: 12px;
+    text-align: center;
+    pointer-events: none;
 }
 
 .tagFilterDiv{
@@ -1811,12 +1934,6 @@ h1, h2, h3{
         display: none;
     }
 
-    .sideDiv{
-        width: 230px;
-        min-width: 230px;
-    }
-
-
     .listHead{
         display: none;
     }
@@ -2073,21 +2190,25 @@ h1, h2, h3{
     }
 
     .appLayout{
-        flex-direction: column-reverse;
-        padding: 146px 16px 30px 16px;
+        padding: 146px 16px 230px 16px;
     }
 
-    .sideDiv{
-        position: static;
-        width: 100%;
-        min-width: 0;
-        height: auto;
+    .tagView .tagFilterDiv, .sapaView .reminderDiv{
+        grid-template-columns: 1fr;
+    }
+
+    .dialNav{
+        transform: scale(0.8);
+        transform-origin: 50% 100%;
+    }
+
+    .dialFade{
+        height: 150px;
     }
 
     .mainTitle{
         font-size: 36px;
     }
-
 
     .statBox{
         width: 50%;

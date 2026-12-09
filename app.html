@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="style.css?v=25">
+    <link rel="stylesheet" href="style.css?v=29">
     <link rel="icon" href="simpulLogo.png">
 </head>
 <body class="appBody">
@@ -24,36 +24,12 @@
         </div>
 
         <div class="appButtonDiv">
-            <button class="lineButton smallButton openTagButton">Kelola tag</button>
             <button class="mainButton smallButton openContactButton">+ Kontak</button>
         </div>
     </header>
 
     <div class="appLayout">
-        <aside class="sideDiv">
-            <div class="sideBox">
-                <div class="sideLabel">Tag</div>
-                <div class="tagFilterDiv"></div>
-            </div>
-
-            <div class="sideBox">
-                <div class="sideLabel">Perlu disapa</div>
-                <p class="sideHint">Lebih dari 30 hari tanpa jurnal.</p>
-                <div class="reminderDiv"></div>
-            </div>
-
-            <div class="sideBox">
-                <div class="sideLabel">Cadangan data</div>
-                <p class="sideHint">Tersimpan di browser ini. Simpan cadangan secara berkala.</p>
-                <div class="dataButtonDiv">
-                    <button class="lineButton smallButton exportButton">Ekspor</button>
-                    <button class="lineButton smallButton importButton">Impor</button>
-                </div>
-                <input type="file" class="importInput" accept=".json">
-            </div>
-        </aside>
-
-        <main class="mainDiv">
+        <section class="viewPanel activeView" data-view="kenalan">
             <div class="mainTopDiv">
                 <div>
                     <h1 class="mainTitle">Siapa yang bisa kamu hubungi hari ini?</h1>
@@ -94,8 +70,43 @@
                 <span>Terakhir disapa</span>
             </div>
             <div class="listDiv"></div>
-        </main>
+        </section>
+
+        <section class="viewPanel tagView" data-view="tag">
+            <h1 class="mainTitle">Mau cari orang dengan minat apa?</h1>
+            <p class="resultInfo">Pilih satu tag, nanti daftar kenalan langsung tersaring.</p>
+            <div class="tagFilterDiv"></div>
+            <button class="lineButton smallButton openTagButton">Kelola tag</button>
+        </section>
+
+        <section class="viewPanel sapaView" data-view="sapa">
+            <h1 class="mainTitle">Sudah lama tidak ngobrol.</h1>
+            <p class="resultInfo">Orang yang lebih dari 30 hari tidak ada jurnalnya. Klik nama untuk buka catatannya.</p>
+            <div class="reminderDiv"></div>
+        </section>
+
+        <section class="viewPanel dataView" data-view="data">
+            <h1 class="mainTitle">Cadangan data</h1>
+            <p class="resultInfo">Semua data tersimpan di browser ini. Ekspor sesekali supaya tidak hilang kalau browser dibersihkan.</p>
+            <div class="dataButtonDiv">
+                <button class="mainButton smallButton exportButton">Ekspor ke file</button>
+                <button class="lineButton smallButton importButton">Impor dari file</button>
+            </div>
+            <input type="file" class="importInput" accept=".json">
+        </section>
     </div>
+
+    <div class="dialFade"></div>
+    <nav class="dialNav">
+        <span class="dialPointer"></span>
+        <div class="dialWheel">
+            <button class="dialItem" data-view="kenalan">Kenalan</button>
+            <button class="dialItem" data-view="tag">Tag</button>
+            <button class="dialItem" data-view="sapa">Sapa</button>
+            <button class="dialItem" data-view="data">Data</button>
+        </div>
+        <div class="dialCenter"></div>
+    </nav>
 
     <div class="detailBackground">
         <div class="detailPanel">
@@ -199,6 +210,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=10"></script>
+    <script src="app.js?v=12"></script>
 </body>
 </html>

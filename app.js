@@ -1,6 +1,10 @@
 const STORAGE_KEY = 'simpulData';
 const REMIND_DAYS = 30;
-const MAX_REMINDER = 6;
+const MAX_REMINDER = 40;
+const DIAL_STEP = 30;
+const DIAL_RADIUS = 136;
+const DIAL_WAIT = 600;
+const SWIPE_DISTANCE = 30;
 const NEVER_DAYS = 999;
 const DAY_MS = 86400000;
 const COUNTRY_CODE = '62';
@@ -35,6 +39,9 @@ let currentStatus = '';
 let openedContact = '';
 let editingContact = '';
 let chosenColor = TAG_COLOR[0];
+let currentView = 'kenalan';
+let dialBusy = false;
+let touchStartX = 0;
 
 function makeSampleData() {
     return {
@@ -126,6 +133,11 @@ function startApp() {
     document.querySelector('.importInput').addEventListener('change', importData);
     document.querySelector('.detailBackground').addEventListener('click', closeDetail);
     document.addEventListener('keydown', pressEscape);
+    document.addEventListener('keydown', pressArrow);
+    document.querySelector('.sparkStat').addEventListener('click', openSapaView);
+    document.querySelector('.dialNav').addEventListener('wheel', scrollDial);
+    document.querySelector('.dialNav').addEventListener('touchstart', startSwipe);
+    document.querySelector('.dialNav').addEventListener('touchend', endSwipe);
 
     const allStatusTab = document.querySelectorAll('.statusTab');
     for (let index = 0; index < allStatusTab.length; index++) {
@@ -138,6 +150,7 @@ function startApp() {
     }
 
     makeColorChoice();
+    makeDial();
     showEverything();
 }
 
@@ -521,6 +534,7 @@ function showList() {
     const listDiv = document.querySelector('.listDiv');
     const matchList = getMatchList();
     listDiv.innerHTML = '';
+    showDialCenter();
 
     if (matchList.length === 0) {
         listDiv.appendChild(makeElement('p', 'emptyText bigEmpty', 'Belum ada orang yang cocok. Coba kata lain, atau tambahkan tag ke kenalanmu.'));
@@ -580,6 +594,7 @@ function makeTagChipDiv(tagIdList) {
 
 function typeSearch() {
     searchText = event.currentTarget.value.trim();
+    showView('kenalan');
     document.querySelector('.searchDiv').classList.toggle('filledSearch', searchText !== '');
     showResultInfo();
     showList();
@@ -603,6 +618,7 @@ function chooseTag() {
         currentTag = tagId;
     }
     showEverything();
+    showView('kenalan');
 }
 
 function chooseStatus() {
@@ -1125,6 +1141,143 @@ function closeAllModal() {
         allModal[index].classList.remove('showModal');
     }
     document.body.style.overflow = '';
+}
+
+function makeDial() {
+    const allDialItem = document.querySelectorAll('.dialItem');
+
+    for (let index = 0; index < allDialItem.length; index++) {
+        const angle = index * DIAL_STEP;
+        allDialItem[index].setAttribute('data-angle', angle);
+        allDialItem[index].style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-${DIAL_RADIUS}px)`;
+        allDialItem[index].addEventListener('click', chooseView);
+    }
+    showView(currentView);
+}
+
+function chooseView() {
+    showView(event.currentTarget.getAttribute('data-view'));
+}
+
+function openSapaView() {
+    showView('sapa');
+}
+
+function showView(viewName) {
+    const allViewPanel = document.querySelectorAll('.viewPanel');
+    const allDialItem = document.querySelectorAll('.dialItem');
+    let angle = 0;
+
+    for (let index = 0; index < allViewPanel.length; index++) {
+        if (allViewPanel[index].getAttribute('data-view') === viewName) {
+            allViewPanel[index].classList.add('activeView');
+        }
+        else {
+            allViewPanel[index].classList.remove('activeView');
+        }
+    }
+
+    for (let index = 0; index < allDialItem.length; index++) {
+        if (allDialItem[index].getAttribute('data-view') === viewName) {
+            allDialItem[index].classList.add('activeDial');
+            angle = allDialItem[index].getAttribute('data-angle');
+        }
+        else {
+            allDialItem[index].classList.remove('activeDial');
+        }
+    }
+
+    if (currentView !== viewName) {
+        window.scrollTo(0, 0);
+    }
+    currentView = viewName;
+    document.querySelector('.dialWheel').style.transform = `rotate(${-angle}deg)`;
+    showDialCenter();
+}
+
+function showDialCenter() {
+    const dialCenter = document.querySelector('.dialCenter');
+
+    if (currentView === 'kenalan') {
+        dialCenter.textContent = `${getMatchList().length} orang di daftar`;
+    }
+    else if (currentView === 'tag') {
+        dialCenter.textContent = `${appData.tags.length} tag`;
+    }
+    else if (currentView === 'sapa') {
+        dialCenter.textContent = `${document.querySelectorAll('.reminderItem').length} orang menunggu kabar`;
+    }
+    else {
+        dialCenter.textContent = 'tersimpan di browser ini';
+    }
+}
+
+function moveDial(step) {
+    const allDialItem = document.querySelectorAll('.dialItem');
+    let activeIndex = 0;
+
+    for (let index = 0; index < allDialItem.length; index++) {
+        if (allDialItem[index].getAttribute('data-view') === currentView) {
+            activeIndex = index;
+        }
+    }
+
+    const nextIndex = activeIndex + step;
+    if (nextIndex < 0 || nextIndex >= allDialItem.length) {
+        return;
+    }
+    showView(allDialItem[nextIndex].getAttribute('data-view'));
+}
+
+function scrollDial() {
+    event.preventDefault();
+    if (dialBusy) {
+        return;
+    }
+
+    dialBusy = true;
+    if (event.deltaY > 0 || event.deltaX > 0) {
+        moveDial(1);
+    }
+    else {
+        moveDial(-1);
+    }
+    setTimeout(() => {
+        dialBusy = false;
+    }, DIAL_WAIT);
+}
+
+function startSwipe() {
+    touchStartX = event.touches[0].clientX;
+}
+
+function endSwipe() {
+    const distance = event.changedTouches[0].clientX - touchStartX;
+
+    if (distance < -SWIPE_DISTANCE) {
+        moveDial(1);
+    }
+    else if (distance > SWIPE_DISTANCE) {
+        moveDial(-1);
+    }
+}
+
+function pressArrow() {
+    const typingTag = document.activeElement.tagName;
+
+    if (typingTag === 'INPUT' || typingTag === 'TEXTAREA' || typingTag === 'SELECT') {
+        return;
+    }
+    if (document.querySelector('.showModal') !== null || document.querySelector('.showDetail') !== null) {
+        return;
+    }
+
+    if (event.key === 'ArrowRight') {
+        moveDial(1);
+    }
+    else if (event.key === 'ArrowLeft') {
+        moveDial(-1);
+    }
 }
 
 function pressEscape() {
