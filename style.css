@@ -1469,7 +1469,211 @@ h1, h2, h3{
     outline: 2px solid #b9ad8f;
 }
 
+.pilihSection{
+    position: relative;
+    padding: 90px 6% 0 6%;
+    background-color: #ece5d0;
+    background-image: radial-gradient(circle at 50% 100%, rgba(47, 79, 181, 0.18) 0%, rgba(236, 229, 208, 0) 55%);
+    color: #1b1b1f;
+    overflow: hidden;
+}
+
+.pilihTop{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 30px;
+    z-index: 3;
+}
+
+.pilihName{
+    font-size: 68px;
+    line-height: 1;
+}
+
+.pilihCount{
+    color: #5b5850;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.changeInfo{
+    animation: riseAnimation 0.5s;
+}
+
+.pilihCenter{
+    text-align: center;
+}
+
+.pilihCenter .sectionLabel{
+    color: #2f4fb5;
+    margin-bottom: 16px;
+}
+
+.avatarDiv{
+    display: flex;
+    justify-content: center;
+}
+
+.avatarCircle{
+    position: relative;
+    overflow: hidden;
+    height: 46px;
+    width: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: -8px;
+    background-color: #1b1b1f;
+    border: 2px solid #efe6d6;
+    border-radius: 10px;
+    color: #ffffff;
+    font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    animation: popAnimation 0.4s both;
+}
+
+.avatarCircle:first-child{
+    margin-left: 0;
+}
+
+.pilihAction{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.pilihText{
+    max-width: 230px;
+    color: #5b5850;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: right;
+    margin: 0;
+}
+
+.sparkCircle{
+    height: 70px;
+    width: 70px;
+    min-width: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1b1b1f;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 22px;
+    text-decoration: none;
+    box-shadow: 0 14px 34px rgba(27, 27, 31, 0.3);
+    transition: transform 0.3s;
+}
+
+.sparkCircle:hover{
+    transform: scale(1.08);
+}
+
+.arcDiv{
+    position: relative;
+    height: 480px;
+    margin-top: 20px;
+}
+
+.arcLine{
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    border: 1px dashed rgba(15, 28, 46, 0.28);
+    border-radius: 50%;
+    transform: translate(-50%, 50%);
+}
+
+.innerLine{
+    height: 660px;
+    width: 660px;
+}
+
+.outerLine{
+    height: 770px;
+    width: 770px;
+}
+
+.globeCont{
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    height: 560px;
+    width: 560px;
+    border-radius: 50%;
+    overflow: hidden;
+    transform: translate(-50%, 50%);
+    border: 10px solid #e6dcc4;
+    box-shadow: 0 30px 80px rgba(27, 27, 31, 0.28);
+}
+
+.globeImage{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transform: scale(1.16);
+    transition: transform 1.2s;
+}
+
+.arcTagDiv{
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    z-index: 2;
+}
+
+.arcTag{
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 6px 8px;
+    background: none;
+    border: none;
+    color: #8a8578;
+    font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.3s;
+}
+
+.arcTag:hover, .activeArc{
+    color: #1b1b1f;
+}
+
+.arcDot{
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    height: 12px;
+    width: 12px;
+    background-color: #d9412b;
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px rgba(217, 65, 43, 0.2);
+    transition: transform 0.6s;
+    z-index: 2;
+}
+
+@keyframes popAnimation {
+    0%{
+        opacity: 0;
+        transform: scale(0.6);
+    }
+}
+
 @media (max-width: 1100px){
+    .pilihName{
+        font-size: 54px;
+    }
+
     .fallColumn:nth-child(n+5){
         display: none;
     }
@@ -1516,6 +1720,68 @@ h1, h2, h3{
 }
 
 @media (max-width: 800px){
+    .pilihSection{
+        padding: 70px 16px 0 16px;
+    }
+
+    .pilihTop{
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .pilihName{
+        font-size: 50px;
+    }
+
+    .pilihAction{
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .pilihText{
+        text-align: center;
+    }
+
+    .innerLine{
+        height: 300px;
+        width: 300px;
+    }
+
+    .outerLine{
+        height: 350px;
+        width: 350px;
+    }
+
+    .globeCont{
+        height: 250px;
+        width: 250px;
+    }
+
+    .arcTagDiv{
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 0px 16px 0px 16px;
+    }
+
+    .arcTag{
+        position: static;
+        padding: 9px 14px 9px 14px;
+        border: 1px solid rgba(15, 28, 46, 0.2);
+        border-radius: 8px;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .arcTag.activeArc{
+        background: #1b1b1f;
+        border-color: #b9ad8f;
+        color: #ffffff;
+    }
+
     .heroFrame{
         height: auto;
         min-height: 760px;
