@@ -33,7 +33,7 @@ h1, h2, h3{
     font-weight: 600;
 }
 
-.sectionLabel, .sideLabel, .detailLabel, .formLabel, .listHead, .journalDateText, .statusBadge, .statusTab, .rowName, .navButton, .headerButton, .mainButton, .lineButton{
+.sideLabel, .detailLabel, .formLabel, .listHead, .journalDateText, .statusBadge, .statusTab, .rowName, .mainButton, .lineButton{
     font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -73,44 +73,6 @@ h1, h2, h3{
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 28px;
     transition: color 0.4s;
-}
-
-.navDiv{
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.navButton{
-    padding: 10px 16px;
-    background: none;
-    border: none;
-    color: #1b1b1f;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-    transition: color 0.3s, opacity 0.3s;
-}
-
-.navButton:hover{
-    opacity: 0.6;
-}
-
-.headerButton{
-    margin-left: 14px;
-    padding: 13px 24px;
-    background-color: #2f4fb5;
-    border-radius: 999px;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: background-color 0.3s;
-}
-
-.headerButton:hover{
-    background-color: #243f96;
 }
 
 .menuButton{
@@ -174,16 +136,6 @@ h1, h2, h3{
     color: #ffffff;
 }
 
-.lightButton{
-    border-color: rgba(255, 255, 255, 0.6);
-    color: #ffffff;
-}
-
-.lightButton:hover{
-    background-color: #2f4fb5;
-    color: #ffffff;
-}
-
 .smallButton{
     padding: 11px 18px;
     font-size: 11px;
@@ -198,57 +150,12 @@ h1, h2, h3{
     text-decoration: underline;
 }
 
-.sectionLabel{
-    color: #2f4fb5;
-    font-weight: bold;
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-}
-
-.darkLabel{
-    color: #2f4fb5;
-}
-
 .sectionTitle{
     max-width: 720px;
     font-size: 60px;
     line-height: 1.1;
     letter-spacing: -1px;
     color: #1b1b1f;
-}
-
-.lightTitle{
-    color: #ffffff;
-}
-
-.sectionText{
-    max-width: 520px;
-    color: #5b5850;
-    font-size: 18px;
-    line-height: 1.7;
-    margin-top: 24px;
-    margin-bottom: 0;
-}
-
-.sectionHeader{
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 40px;
-    margin-bottom: 56px;
-}
-
-.sectionDescription{
-    max-width: 380px;
-    color: #5b5850;
-    font-size: 16px;
-    line-height: 1.7;
-    margin: 0;
-}
-
-.lightDescription{
-    color: #cbbd9f;
 }
 
 .landingBody{
@@ -572,48 +479,6 @@ h1, h2, h3{
     color: #ffffff;
 }
 
-.heroStrip{
-    position: absolute;
-    left: 50%;
-    width: 720px;
-    transform: translateX(-50%);
-    bottom: 34px;
-    display: flex;
-    gap: 24px;
-    z-index: 2;
-}
-
-.stripItem{
-    position: relative;
-    flex: 1;
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding: 0;
-    background: none;
-    border: none;
-    text-align: left;
-}
-
-.stripText{
-    color: #8a8578;
-    font-size: 13px;
-    line-height: 1.5;
-    transition: color 0.3s;
-}
-
-.activeStrip .stripText, .stripItem:hover .stripText{
-    color: #1b1b1f;
-}
-
-.stripNumber{
-    margin-right: 12px;
-    color: #8a8578;
-    font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
 @keyframes riseAnimation {
     0%{
         opacity: 0;
@@ -622,349 +487,67 @@ h1, h2, h3{
 }
 
 .masalahSection{
-    display: flex;
-    align-items: center;
-    gap: 80px;
-    padding: 130px 6% 130px 6%;
-}
-
-.masalahImageCont{
-    flex: 1;
-    height: 580px;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.masalahImage{
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
+    padding: 150px 6% 90px 6%;
 }
 
 .masalahContent{
-    flex: 1;
-}
-
-.masalahList{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 36px;
-}
-
-.masalahItem{
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 18px 22px 18px 18px;
-    background-color: #ece5d0;
-    border-radius: 10px;
-}
-
-.masalahNumber{
-    height: 44px;
-    width: 44px;
-    min-width: 44px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #1b1b1f;
-    border-radius: 10px;
-    color: #ffffff;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 22px;
+    max-width: 780px;
 }
 
 .masalahText{
-    color: #1b1b1f;
-    font-size: 16px;
-    line-height: 1.55;
-    margin: 0;
-}
-
-.marqueeDiv{
-    padding: 30px 0;
-    background-color: #f5f0e1;
-    overflow: hidden;
-    white-space: nowrap;
-}
-
-.marqueeTrack{
-    display: inline-flex;
-    align-items: center;
+    margin-top: 28px;
     color: #1b1b1f;
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: 64px;
-    animation: marqueeAnimation 40s linear infinite;
+    font-size: 27px;
+    line-height: 1.4;
 }
 
-.marqueeTrack span{
-    margin-right: 40px;
-}
-
-.marqueeDot{
-    color: #d9412b;
-    font-style: normal;
-    font-size: 14px;
-}
-
-@keyframes marqueeAnimation {
-    100%{
-        transform: translateX(-50%);
-    }
-}
-
-.pilihSection{
-    position: relative;
-    padding: 90px 6% 0 6%;
-    background-color: #ece5d0;
-    background-image: radial-gradient(circle at 50% 100%, rgba(47, 79, 181, 0.18) 0%, rgba(236, 229, 208, 0) 55%);
-    color: #1b1b1f;
-    overflow: hidden;
-}
-
-.pilihTop{
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: start;
-    gap: 30px;
-    z-index: 3;
-}
-
-.pilihName{
-    font-size: 68px;
-    line-height: 1;
-}
-
-.pilihCount{
+.masalahText + .masalahText{
     color: #5b5850;
-    font-size: 14px;
-    margin-top: 12px;
-}
-
-.changeInfo{
-    animation: riseAnimation 0.5s;
-}
-
-.pilihCenter{
-    text-align: center;
-}
-
-.pilihCenter .sectionLabel{
-    color: #2f4fb5;
-    margin-bottom: 16px;
-}
-
-.avatarDiv{
-    display: flex;
-    justify-content: center;
-}
-
-.avatarCircle{
-    position: relative;
-    overflow: hidden;
-    height: 46px;
-    width: 46px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-left: -8px;
-    background-color: #1b1b1f;
-    border: 2px solid #efe6d6;
-    border-radius: 10px;
-    color: #ffffff;
-    font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
-    font-weight: 600;
-    font-size: 12px;
-    animation: popAnimation 0.4s both;
-}
-
-.avatarCircle:first-child{
-    margin-left: 0;
-}
-
-@keyframes popAnimation {
-    0%{
-        opacity: 0;
-        transform: scale(0.6);
-    }
-}
-
-.pilihAction{
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 20px;
-}
-
-.pilihText{
-    max-width: 230px;
-    color: #5b5850;
-    font-size: 14px;
-    line-height: 1.6;
-    text-align: right;
-    margin: 0;
-}
-
-.sparkCircle{
-    height: 70px;
-    width: 70px;
-    min-width: 70px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #1b1b1f;
-    border-radius: 10px;
-    color: #ffffff;
-    font-size: 22px;
-    text-decoration: none;
-    box-shadow: 0 14px 34px rgba(27, 27, 31, 0.3);
-    transition: transform 0.3s;
-}
-
-.sparkCircle:hover{
-    transform: scale(1.08);
-}
-
-.arcDiv{
-    position: relative;
-    height: 480px;
-    margin-top: 20px;
-}
-
-.arcLine{
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    border: 1px dashed rgba(15, 28, 46, 0.28);
-    border-radius: 50%;
-    transform: translate(-50%, 50%);
-}
-
-.innerLine{
-    height: 660px;
-    width: 660px;
-}
-
-.outerLine{
-    height: 770px;
-    width: 770px;
-}
-
-.globeCont{
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    height: 560px;
-    width: 560px;
-    border-radius: 50%;
-    overflow: hidden;
-    transform: translate(-50%, 50%);
-    border: 10px solid #e6dcc4;
-    box-shadow: 0 30px 80px rgba(27, 27, 31, 0.28);
-}
-
-.globeImage{
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    transform: scale(1.16);
-    transition: transform 1.2s;
-}
-
-.arcTagDiv{
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    z-index: 2;
-}
-
-.arcTag{
-    position: absolute;
-    left: 0;
-    top: 0;
-    padding: 6px 8px;
-    background: none;
-    border: none;
-    color: #8a8578;
-    font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
-    font-weight: 600;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition: color 0.3s;
-}
-
-.arcTag:hover, .activeArc{
-    color: #1b1b1f;
-}
-
-.arcDot{
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    height: 12px;
-    width: 12px;
-    background-color: #d9412b;
-    border-radius: 50%;
-    box-shadow: 0 0 0 6px rgba(217, 65, 43, 0.2);
-    transition: transform 0.6s;
-    z-index: 2;
-}
-
-.ctaSection .mainButton{
-    border-radius: 10px;
 }
 
 .fiturSection{
-    padding: 130px 6% 130px 6%;
+    padding: 70px 6% 120px 6%;
 }
 
-.fiturCardDiv{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.fiturCard{
-    padding: 38px;
-    background-color: #fbf8ef;
+.shotWide{
+    display: block;
+    width: 100%;
+    margin-top: 40px;
     border: 1px solid #ddd3bb;
     border-radius: 10px;
-    transition: transform 0.4s, box-shadow 0.4s, opacity 0.8s;
+    box-shadow: 0 24px 60px rgba(27, 27, 31, 0.1);
 }
 
-.fiturCard:hover{
-    transform: translateY(-6px);
-    box-shadow: 0 24px 48px rgba(27, 27, 31, 0.08);
+.fiturRow{
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+    margin-top: 90px;
 }
 
-.bigCard{
-    grid-column: span 2;
-    background-color: #e3e9f8;
-    border-color: #d2c7ab;
+.shotTall{
+    width: 34%;
+    max-width: 380px;
+    border: 1px solid #ddd3bb;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(27, 27, 31, 0.1);
 }
 
-.darkCard{
-    background-color: #1b1b1f;
-    border-color: #b9ad8f;
-    color: #ffffff;
-}
-
-.fiturNumber{
-    color: #d9412b;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 24px;
-    margin-bottom: 40px;
+.fiturList{
+    flex: 1;
+    max-width: 520px;
+    padding-top: 10px;
 }
 
 .fiturTitle{
-    font-size: 32px;
-    margin-bottom: 14px;
+    margin-top: 40px;
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.fiturList .fiturTitle:first-child{
+    margin-top: 0;
 }
 
 .fiturText{
@@ -974,86 +557,31 @@ h1, h2, h3{
     margin: 0;
 }
 
-.darkCard .fiturText{
-    color: #cbbd9f;
-}
-
-.fiturTagDiv{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
-}
-
-.fiturTag{
-    padding: 9px 18px;
-    background-color: #fbf8ef;
-    border: 1px solid #2f4fb5;
-    border-radius: 8px;
-    color: #2f4fb5;
-    font-size: 14px;
-}
-
-.sparkTag{
-    background-color: #f6d743;
-    border-color: #f6d743;
+.fiturNote{
+    margin-top: 48px;
     color: #1b1b1f;
-}
-
-.caraSection{
-    padding: 40px 6% 130px 6%;
-}
-
-.caraCardDiv{
-    display: flex;
-    gap: 28px;
-}
-
-.caraCard{
-    flex: 1;
-}
-
-.caraImage{
-    display: block;
-    height: 320px;
-    width: 100%;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 26px;
-}
-
-.caraNumber{
-    color: #d9412b;
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 24px;
-    margin-bottom: 12px;
-}
-
-.caraTitle{
-    font-size: 32px;
-    margin-bottom: 12px;
-}
-
-.caraText{
-    color: #5b5850;
-    font-size: 15px;
-    line-height: 1.7;
-    margin: 0;
+    font-size: 23px;
+    line-height: 1.5;
 }
 
 .ctaSection{
-    padding: 120px 6% 130px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 60px;
+    padding: 100px 6% 0 6%;
+    background-color: #ece5d0;
+    overflow: hidden;
 }
 
 .ctaBox{
-    max-width: 760px;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
+    max-width: 580px;
+    padding-bottom: 110px;
 }
 
 .ctaTitle{
-    font-size: 58px;
+    font-size: 52px;
     line-height: 1.1;
     letter-spacing: -1px;
 }
@@ -1063,6 +591,18 @@ h1, h2, h3{
     font-size: 17px;
     margin-top: 22px;
     margin-bottom: 36px;
+}
+
+.ctaSection .mainButton{
+    border-radius: 10px;
+}
+
+.shotPhone{
+    display: block;
+    width: 300px;
+    border: 8px solid #1b1b1f;
+    border-bottom: none;
+    border-radius: 34px 34px 0 0;
 }
 
 .footerDiv{
@@ -1092,14 +632,6 @@ h1, h2, h3{
 .showItem{
     opacity: 1;
     transform: translateY(0);
-}
-
-.fiturCard:nth-child(2), .caraCard:nth-child(2){
-    transition-delay: 0.15s;
-}
-
-.fiturCard:nth-child(3), .caraCard:nth-child(3){
-    transition-delay: 0.3s;
 }
 
 .rowInitial{
@@ -1947,14 +1479,6 @@ h1, h2, h3{
         padding-right: 10px;
     }
 
-    .pilihName{
-        font-size: 54px;
-    }
-
-    .fiturCardDiv{
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .appHeader .logoTitle{
         display: none;
     }
@@ -2061,87 +1585,6 @@ h1, h2, h3{
         margin-bottom: 26px;
     }
 
-    .heroStrip{
-        left: 20px;
-        right: 0;
-        width: auto;
-        transform: none;
-        bottom: 22px;
-        gap: 20px;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-
-    .stripItem{
-        min-width: 190px;
-    }
-
-    .marqueeTrack{
-        font-size: 42px;
-    }
-
-    .pilihSection{
-        padding: 70px 16px 0 16px;
-    }
-
-    .pilihTop{
-        grid-template-columns: 1fr;
-        gap: 24px;
-        text-align: center;
-    }
-
-    .pilihName{
-        font-size: 50px;
-    }
-
-    .pilihAction{
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .pilihText{
-        text-align: center;
-    }
-
-    .innerLine{
-        height: 300px;
-        width: 300px;
-    }
-
-    .outerLine{
-        height: 350px;
-        width: 350px;
-    }
-
-    .globeCont{
-        height: 250px;
-        width: 250px;
-    }
-
-    .arcTagDiv{
-        position: static;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        padding: 0px 16px 0px 16px;
-    }
-
-    .arcTag{
-        position: static;
-        padding: 9px 14px 9px 14px;
-        border: 1px solid rgba(15, 28, 46, 0.2);
-        border-radius: 8px;
-        font-size: 10px;
-        letter-spacing: 2px;
-    }
-
-    .arcTag.activeArc{
-        background: #1b1b1f;
-        border-color: #b9ad8f;
-        color: #ffffff;
-    }
-
     .headerDiv{
         height: 66px;
         padding-left: 16px;
@@ -2152,84 +1595,56 @@ h1, h2, h3{
         display: block;
     }
 
-    .navDiv{
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 12px 16px 18px 16px;
-        background-color: #f5f0e1;
-        border-bottom: 1px solid #ddd3bb;
-        box-sizing: border-box;
-    }
-
     .openMenu{
         display: flex;
     }
 
-    .navButton{
-        text-align: left;
-    }
-
-    .headerButton{
-        margin-left: 0;
-        margin-top: 8px;
-        text-align: center;
-    }
-
     .masalahSection{
+        padding: 90px 16px 50px 16px;
+    }
+
+    .masalahText{
+        font-size: 21px;
+    }
+
+    .fiturRow{
         flex-direction: column;
         gap: 40px;
-        padding: 80px 16px 80px 16px;
+        margin-top: 50px;
     }
 
-    .masalahImageCont{
+    .shotTall{
         width: 100%;
-        height: 300px;
-        flex: none;
+    }
+
+    .fiturTitle{
+        font-size: 26px;
+    }
+
+    .ctaSection{
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .ctaBox{
+        padding-bottom: 0;
+    }
+
+    .shotPhone{
+        width: 240px;
     }
 
     .sectionTitle{
         font-size: 42px;
     }
 
-    .sectionHeader{
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-        margin-bottom: 36px;
+    .fiturSection{
+        padding: 40px 16px 80px 16px;
     }
 
-    .fiturSection, .ctaSection{
-        padding: 80px 16px 80px 16px;
-    }
-
-    .caraSection{
-        padding: 20px 16px 80px 16px;
-    }
-
-    .fiturCardDiv{
-        grid-template-columns: 1fr;
-    }
-
-    .bigCard{
-        grid-column: span 1;
-    }
-
-    .fiturCard{
-        padding: 28px;
-    }
-
-    .caraCardDiv{
-        flex-direction: column;
-        gap: 44px;
-    }
-
-    .caraImage{
-        height: 240px;
+    .ctaSection{
+        padding: 70px 16px 0 16px;
     }
 
     .ctaTitle{
