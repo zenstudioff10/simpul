@@ -846,7 +846,7 @@ h1, h2, h3{
     max-width: 1120px;
     margin-left: auto;
     margin-right: auto;
-    padding: 140px 4% 290px 4%;
+    padding: 140px 4% 200px 4%;
 }
 
 .viewPanel{
@@ -916,8 +916,8 @@ h1, h2, h3{
     left: 0;
     bottom: 0;
     width: 100%;
-    height: 190px;
-    background: linear-gradient(180deg, rgba(245, 240, 225, 0) 0%, #f5f0e1 70%);
+    height: 110px;
+    background: linear-gradient(180deg, rgba(245, 240, 225, 0) 0%, rgba(245, 240, 225, 0.85) 100%);
     pointer-events: none;
     z-index: 30;
 }
@@ -926,9 +926,9 @@ h1, h2, h3{
     position: fixed;
     left: 50%;
     bottom: 0;
-    width: 420px;
-    height: 230px;
-    margin-left: -210px;
+    width: 320px;
+    height: 150px;
+    margin-left: -160px;
     overflow: hidden;
     z-index: 40;
     touch-action: none;
@@ -936,11 +936,11 @@ h1, h2, h3{
 
 .dialPointer{
     position: absolute;
-    top: 2px;
+    top: 6px;
     left: 50%;
-    width: 10px;
-    height: 10px;
-    margin-left: -5px;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
     background-color: #d9412b;
     border-radius: 50%;
     z-index: 2;
@@ -948,58 +948,66 @@ h1, h2, h3{
 
 .dialWheel{
     position: absolute;
-    top: 14px;
-    left: 10px;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, #fbf8ef 0, #fbf8ef 175px, rgba(251, 248, 239, 0) 176px), repeating-conic-gradient(#b9ad8f 0deg 0.6deg, #fbf8ef 0.6deg 6deg);
-    border: 1px solid #b9ad8f;
+    top: 18px;
+    left: 20px;
+    width: 280px;
+    height: 280px;
+    background-color: rgba(251, 248, 239, 0.38);
+    border: 1px solid rgba(185, 173, 143, 0.5);
     border-radius: 50%;
-    box-shadow: 0 -12px 40px rgba(27, 27, 31, 0.1);
-    transition: transform 0.8s cubic-bezier(0.65, -0.25, 0.3, 1.3);
+    box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.25), 0 -8px 30px rgba(27, 27, 31, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.7s cubic-bezier(0.65, -0.25, 0.3, 1.3);
 }
 
 .dialItem{
     position: absolute;
     top: 50%;
     left: 50%;
-    padding: 6px 10px;
+    padding: 6px 12px;
     background: none;
     border: none;
-    color: #8a8578;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 600;
-    font-size: 21px;
+    border-radius: 999px;
+    color: #5b5850;
+    font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 12px;
     white-space: nowrap;
-    transition: color 0.4s;
+    transition: color 0.3s, background-color 0.3s;
 }
 
 .dialItem:hover{
     color: #1b1b1f;
 }
 
-.activeDial{
-    color: #1b1b1f;
+.activeDial, .activeDial:hover{
+    background-color: #1b1b1f;
+    color: #ffffff;
 }
 
-.activeDial::after{
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -2px;
-    width: 26px;
-    height: 2px;
-    margin-left: -13px;
-    background-color: #d9412b;
+.dialText{
+    display: inline-block;
+}
+
+.activeDial .dialText{
+    animation: dialPopAnimation 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes dialPopAnimation{
+    0%{
+        transform: scale(0.4);
+        opacity: 0;
+    }
 }
 
 .dialCenter{
     position: absolute;
     left: 0;
-    bottom: 40px;
+    bottom: 14px;
     width: 100%;
     color: #8a8578;
-    font-size: 12px;
+    font-size: 11px;
     text-align: center;
     pointer-events: none;
 }
@@ -2190,20 +2198,11 @@ h1, h2, h3{
     }
 
     .appLayout{
-        padding: 146px 16px 230px 16px;
+        padding: 146px 16px 190px 16px;
     }
 
     .tagView .tagFilterDiv, .sapaView .reminderDiv{
         grid-template-columns: 1fr;
-    }
-
-    .dialNav{
-        transform: scale(0.8);
-        transform-origin: 50% 100%;
-    }
-
-    .dialFade{
-        height: 150px;
     }
 
     .mainTitle{
