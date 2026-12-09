@@ -15,6 +15,7 @@ Bisa dicoba di https://zenstudioff10.github.io/simpul/
 - Jurnal per orang, ada tanggalnya
 - Daftar orang yang udah lebih dari 30 hari belum disapa
 - Saran siapa yang enaknya disapa hari ini
+- Peta rantai kenalan: siapa ngenalin siapa, digambar kayak pohon. Arahin kursor ke satu orang, jalurnya bakal nyala
 - Tombol langsung chat WhatsApp atau telepon
 - Tombol "Sudah disapa hari ini" biar nggak usah ngetik jurnal
 - Pencarian nama, tag sama catatan
