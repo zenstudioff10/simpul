@@ -34,7 +34,7 @@ const fallPeople = [
     ['MK', 'Michael Kurniawan', 'Pemilik showroom mobil', 'Surabaya', '0811 3030 5521', 'pemilik usaha', 'paperCard'],
     ['YT', 'Yuliana Tan', 'Pemilik agen travel', 'Bandung', '0822 1100 9087', 'liburan', 'inkCard'],
     ['BW', 'Bagus Wicaksono', 'Chef dan pemilik resto', 'Yogyakarta', '0857 4412 3001', 'kuliner', 'paperCard'],
-    ['LH', 'Lestari Hapsari', 'Agen properti', 'Tangerang', '0878 6650 2234', 'properti', 'redCard'],
+    ['LH', 'Lestari Hapsari', 'Agen properti', 'Tangerang', '0878 6650 2234', 'padel', 'redCard'],
     ['HG', 'Hendra Gunawan', 'Direktur pabrik garmen', 'Bandung', '0812 9090 1212', 'liburan', 'paperCard'],
     ['SM', 'Sinta Maharani', 'Food blogger', 'Jakarta', '0819 4545 7788', 'kuliner', 'blueCard'],
     ['AW', 'Andreas Wijaya', 'Pemilik klinik fisioterapi', 'Semarang', '0815 7788 3321', 'kesehatan', 'paperCard'],
@@ -66,6 +66,11 @@ const interestData = {
         name: 'Golf',
         people: ['DS', 'MK', 'FN'],
         text: 'Biasanya cocok untuk acara relasi dan keanggotaan klub.',
+    },
+    'padel': {
+        name: 'Padel',
+        people: ['DS', 'LH', 'SM'],
+        text: 'Lagi ramai. Cocok ditawari raket, sepatu, atau sewa lapangan.',
     },
     'usaha': {
         name: 'Pemilik Usaha',

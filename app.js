@@ -24,7 +24,7 @@ const DAY_NAME = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'
 const FULL_MONTH = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 const WEEK_DAYS = 7;
 const MONTH_NAME = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-const TAG_COLOR = ['#2f4fb5', '#d9412b', '#1b1b1f', '#1f7a5a', '#6b6862', '#8a5a2b'];
+const TAG_COLOR = ['#2f4fb5', '#d9412b', '#1b1b1f', '#1f7a5a', '#6b6862', '#8a5a2b', '#c46a1b'];
 const OLD_TAG_COLOR = ['#2a9d8f', '#1f6f66', '#14213d', '#3d5a80', '#7a8ca3', '#ff6b4a', '#a67f3a', '#7a5536', '#0f1c2e', '#2c3e5c', '#8a7a62', '#5c3d24', '#c19a4b', '#d4b17a', '#9fb3d1', '#b5a993', '#e0c9a6', '#c08a5c'];
 const STATUS_TEXT = {
     'prospek': 'Prospek',
@@ -66,12 +66,13 @@ function makeSampleData() {
             { id: 'tUsaha', name: 'pemilik usaha', color: '#1b1b1f' },
             { id: 'tGolf', name: 'golf', color: '#8a5a2b' },
             { id: 'tKesehatan', name: 'kesehatan', color: '#6b6862' },
+            { id: 'tPadel', name: 'padel', color: '#c46a1b' },
         ],
         contacts: [
             {
                 id: 'k1', name: 'Dimas Saputra', job: 'Manajer bank', city: 'Jakarta', phone: '0812 3345 1100',
-                via: '', closeness: 3, status: 'klien', tags: ['tGolf', 'tProperti'],
-                notes: 'Teman kuliah. Main golf tiap Sabtu pagi di Pondok Indah. Banyak kenal nasabah prioritas.',
+                via: '', closeness: 3, status: 'klien', tags: ['tGolf', 'tProperti', 'tPadel'],
+                notes: 'Teman kuliah. Main golf tiap Sabtu pagi di Pondok Indah, sekarang juga rutin padel di Senayan. Banyak kenal nasabah prioritas.',
                 journal: [{ date: daysAgoText(4), text: 'Makan siang, cerita soal nasabah yang cari apartemen di BSD.' }],
             },
             {
@@ -100,8 +101,8 @@ function makeSampleData() {
             },
             {
                 id: 'k6', name: 'Lestari Hapsari', job: 'Agen properti', city: 'Tangerang', phone: '0878 6650 2234',
-                via: 'k1', closeness: 2, status: 'tertarik', tags: ['tProperti'],
-                notes: 'Pegang listing rumah di BSD dan Gading Serpong.',
+                via: 'k1', closeness: 2, status: 'tertarik', tags: ['tProperti', 'tPadel'],
+                notes: 'Pegang listing rumah di BSD dan Gading Serpong. Baru ikut komunitas padel di BSD.',
                 journal: [{ date: daysAgoText(18), text: 'Tanya soal komisi kalau saya bawa pembeli.' }],
             },
             {
@@ -112,8 +113,8 @@ function makeSampleData() {
             },
             {
                 id: 'k8', name: 'Sinta Maharani', job: 'Food blogger', city: 'Jakarta', phone: '0819 4545 7788',
-                via: '', closeness: 2, status: 'tertarik', tags: ['tKuliner', 'tLiburan'],
-                notes: 'Pengikut Instagram sekitar 80 ribu. Suka review kafe di Bali.',
+                via: '', closeness: 2, status: 'tertarik', tags: ['tKuliner', 'tLiburan', 'tPadel'],
+                notes: 'Pengikut Instagram sekitar 80 ribu. Suka review kafe di Bali. Sering posting main padel bareng temannya.',
                 journal: [{ date: daysAgoText(9), text: 'Diskusi kerja sama review produk.' }],
             },
             {
