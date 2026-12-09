@@ -5,8 +5,8 @@ const NEVER_DAYS = 999;
 const DAY_MS = 86400000;
 const CLOSE_TEXT = ['', 'Baru kenal', 'Kenal baik', 'Dekat'];
 const MONTH_NAME = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-const TAG_COLOR = ['#c19a4b', '#d4b17a', '#9fb3d1', '#b5a993', '#e0c9a6', '#c08a5c'];
-const OLD_TAG_COLOR = ['#2a9d8f', '#1f6f66', '#14213d', '#3d5a80', '#7a8ca3', '#ff6b4a', '#a67f3a', '#7a5536', '#0f1c2e', '#2c3e5c', '#8a7a62', '#5c3d24'];
+const TAG_COLOR = ['#2f4fb5', '#d9412b', '#1b1b1f', '#1f7a5a', '#6b6862', '#8a5a2b'];
+const OLD_TAG_COLOR = ['#2a9d8f', '#1f6f66', '#14213d', '#3d5a80', '#7a8ca3', '#ff6b4a', '#a67f3a', '#7a5536', '#0f1c2e', '#2c3e5c', '#8a7a62', '#5c3d24', '#c19a4b', '#d4b17a', '#9fb3d1', '#b5a993', '#e0c9a6', '#c08a5c'];
 const STATUS_TEXT = {
     'prospek': 'Prospek',
     'tertarik': 'Tertarik',
@@ -37,12 +37,12 @@ let chosenColor = TAG_COLOR[0];
 function makeSampleData() {
     return {
         tags: [
-            { id: 'tLiburan', name: 'liburan', color: '#c19a4b' },
-            { id: 'tProperti', name: 'properti', color: '#b5a993' },
-            { id: 'tKuliner', name: 'kuliner', color: '#e0c9a6' },
-            { id: 'tUsaha', name: 'pemilik usaha', color: '#c08a5c' },
-            { id: 'tGolf', name: 'golf', color: '#d4b17a' },
-            { id: 'tKesehatan', name: 'kesehatan', color: '#c19a4b' },
+            { id: 'tLiburan', name: 'liburan', color: '#d9412b' },
+            { id: 'tProperti', name: 'properti', color: '#2f4fb5' },
+            { id: 'tKuliner', name: 'kuliner', color: '#1f7a5a' },
+            { id: 'tUsaha', name: 'pemilik usaha', color: '#1b1b1f' },
+            { id: 'tGolf', name: 'golf', color: '#8a5a2b' },
+            { id: 'tKesehatan', name: 'kesehatan', color: '#6b6862' },
         ],
         contacts: [
             {
@@ -892,7 +892,7 @@ function paintTagChoice(tagChoice) {
 
     if (tagChoice.querySelector('input').checked) {
         tagChoice.style.backgroundColor = tagColor;
-        tagChoice.style.color = '#0f1c2e';
+        tagChoice.style.color = '#ffffff';
     }
     else {
         tagChoice.style.backgroundColor = 'transparent';

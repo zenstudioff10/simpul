@@ -6,6 +6,8 @@ const ARC_STEP_SMALL = 19;
 const SMALL_SCREEN = 800;
 const TAG_GAP = 38;
 const GLOBE_TURN = 3;
+const FALL_COLUMN = 3;
+const FALL_ROUND = 4;
 
 const PHOTO_SIZE = '?w=120&h=120&fit=crop&crop=faces&q=75';
 const PEOPLE_PHOTO = {
@@ -20,6 +22,19 @@ const PEOPLE_PHOTO = {
     'AW': 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d',
     'FN': 'https://images.unsplash.com/photo-1557862921-37829c790f19',
 };
+
+const fallPeople = [
+    ['DS', 'Dimas Saputra', 'Manajer bank', 'golf', 'bluePen'],
+    ['RA', 'Rina Anggraini', 'Dokter gigi', 'liburan', 'redPen'],
+    ['MK', 'Michael Kurniawan', 'Pemilik showroom mobil', 'pemilik usaha', 'blackPen'],
+    ['YT', 'Yuliana Tan', 'Pemilik agen travel', 'liburan', 'redPen'],
+    ['BW', 'Bagus Wicaksono', 'Chef dan pemilik resto', 'kuliner', 'greenPen'],
+    ['LH', 'Lestari Hapsari', 'Agen properti', 'properti', 'bluePen'],
+    ['HG', 'Hendra Gunawan', 'Direktur pabrik garmen', 'liburan', 'redPen'],
+    ['SM', 'Sinta Maharani', 'Food blogger', 'kuliner', 'greenPen'],
+    ['AW', 'Andreas Wijaya', 'Pemilik klinik fisioterapi', 'kesehatan', 'blackPen'],
+    ['FN', 'Fajar Nugroho', 'Developer perumahan', 'properti', 'bluePen'],
+];
 
 const interestData = {
     'kesehatan': {
@@ -65,6 +80,7 @@ function startWebsite() {
     window.addEventListener('scroll', shadeNav);
     window.addEventListener('resize', placeArc);
 
+    makeFall();
     makeArcTag();
     pickInterest(FIRST_INTEREST);
     revealOnScroll();
@@ -78,6 +94,53 @@ function scrollToSection() {
 
 function toggleMenu() {
     document.querySelector('.mobileMenu').classList.toggle('openMenu');
+}
+
+function makeFall() {
+    const fallDiv = document.querySelector('.fallDiv');
+
+    for (let index = 0; index < FALL_COLUMN; index++) {
+        const fallColumn = document.createElement('div');
+        const fallTrack = document.createElement('div');
+
+        fallColumn.classList.add('fallColumn');
+        fallTrack.classList.add('fallTrack');
+
+        for (let round = 0; round < FALL_ROUND; round++) {
+            for (let i = index; i < fallPeople.length; i += FALL_COLUMN) {
+                fallTrack.appendChild(makeFallCard(fallPeople[i]));
+            }
+        }
+
+        fallColumn.appendChild(fallTrack);
+        fallDiv.appendChild(fallColumn);
+    }
+}
+
+function makeFallCard(person) {
+    const fallCard = document.createElement('div');
+    const fallPhoto = document.createElement('img');
+    const fallName = document.createElement('div');
+    const fallJob = document.createElement('div');
+    const fallTag = document.createElement('span');
+
+    fallCard.classList.add('fallCard');
+    fallPhoto.classList.add('fallPhoto');
+    fallPhoto.src = PEOPLE_PHOTO[person[0]] + PHOTO_SIZE;
+    fallPhoto.alt = '';
+    fallName.classList.add('fallName');
+    fallName.textContent = person[1];
+    fallJob.classList.add('fallJob');
+    fallJob.textContent = person[2];
+    fallTag.classList.add('fallTag');
+    fallTag.classList.add(person[4]);
+    fallTag.textContent = person[3];
+
+    fallCard.appendChild(fallPhoto);
+    fallCard.appendChild(fallName);
+    fallCard.appendChild(fallJob);
+    fallCard.appendChild(fallTag);
+    return fallCard;
 }
 
 function shadeNav() {
