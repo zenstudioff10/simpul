@@ -9,6 +9,10 @@ const ARC_STEP_SMALL = 19;
 const SMALL_SCREEN = 800;
 const TAG_GAP = 38;
 const GLOBE_TURN = 3;
+const ARC_SPACE_SMALL = 50;
+const ARC_SPACE = 70;
+const AVATAR_DELAY = 0.08;
+const RESTART_DELAY = 10;
 
 const PHOTO_SIZE = '?w=120&h=120&fit=crop&crop=faces&q=75';
 const PEOPLE_PHOTO = {
@@ -222,10 +226,10 @@ function placeArc() {
 
     if (smallScreen) {
         const tagHeight = document.querySelector('.arcTagDiv').offsetHeight;
-        document.querySelector('.arcDiv').style.height = `${outerSize / 2 + tagHeight + 50}px`;
+        document.querySelector('.arcDiv').style.height = `${outerSize / 2 + tagHeight + ARC_SPACE_SMALL}px`;
     }
     else {
-        document.querySelector('.arcDiv').style.height = `${tagRadius + 70}px`;
+        document.querySelector('.arcDiv').style.height = `${tagRadius + ARC_SPACE}px`;
     }
     moveDot();
 }
@@ -270,7 +274,7 @@ function pickInterest(interestName) {
         const avatar = document.createElement('span');
         avatar.classList.add('avatarCircle');
         avatar.textContent = interest.people[index];
-        avatar.style.animationDelay = `${index * 0.08}s`;
+        avatar.style.animationDelay = `${index * AVATAR_DELAY}s`;
 
         const avatarImage = document.createElement('img');
         avatarImage.classList.add('avatarImage');
@@ -284,7 +288,7 @@ function pickInterest(interestName) {
     pilihInfo.classList.remove('changeInfo');
     setTimeout(() => {
         pilihInfo.classList.add('changeInfo');
-    }, 10);
+    }, RESTART_DELAY);
 
     moveDot();
 }

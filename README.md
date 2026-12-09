@@ -14,8 +14,13 @@ Bisa dicoba di https://zenstudioff10.github.io/simpul/
 - Dikenalin sama siapa
 - Jurnal per orang, ada tanggalnya
 - Daftar orang yang udah lebih dari 30 hari belum disapa
+- Saran siapa yang enaknya disapa hari ini
+- Tombol langsung chat WhatsApp atau telepon
+- Tombol "Sudah disapa hari ini" biar nggak usah ngetik jurnal
 - Pencarian nama, tag sama catatan
 - Ekspor dan impor data (JSON)
+
+Pindah halamannya pakai roda di bawah. Bisa diklik, di-scroll, di-swipe, atau pakai tombol panah kiri kanan.
 
 ## Catatan
 
@@ -42,6 +47,9 @@ app.html        aplikasinya
 app.js          script aplikasi
 style.css       style dua halaman
 simpulLogo.png  logo
+appList.jpg     screenshot aplikasi buat halaman depan
+appDetail.jpg   screenshot panel detail
+appMobile.jpg   screenshot versi HP
 ```
 
-Foto dari Unsplash, foto bumi dari NASA (Apollo 17).
+Foto orang sama foto gunung dari Unsplash, foto bumi dari NASA (Apollo 17).

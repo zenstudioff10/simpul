@@ -5,6 +5,16 @@ const DIAL_STEP = 38;
 const DIAL_RADIUS = 100;
 const DIAL_WAIT = 600;
 const SWIPE_DISTANCE = 30;
+const DATE_DIGIT = 2;
+const INITIAL_LENGTH = 2;
+const TAG_SCORE = 3;
+const NOTE_SCORE = 2;
+const NAME_SCORE = 2;
+const JOURNAL_SCORE = 1;
+const JOB_SCORE = 1;
+const JOURNAL_ROWS = 3;
+const JSON_SPACE = 2;
+const RESTART_DELAY = 10;
 const NEVER_DAYS = 999;
 const DAY_MS = 86400000;
 const COUNTRY_CODE = '62';
@@ -223,8 +233,8 @@ function todayText() {
 
 function daysAgoText(totalDays) {
     const date = new Date(Date.now() - totalDays * DAY_MS);
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(DATE_DIGIT, '0');
+    const day = String(date.getDate()).padStart(DATE_DIGIT, '0');
     return `${date.getFullYear()}-${month}-${day}`;
 }
 
@@ -243,7 +253,7 @@ function getInitial(name) {
     const word = name.trim().split(' ');
 
     if (word.length === 1) {
-        return word[0].substring(0, 2).toUpperCase();
+        return word[0].substring(0, INITIAL_LENGTH).toUpperCase();
     }
     return (word[0][0] + word[word.length - 1][0]).toUpperCase();
 }
@@ -343,22 +353,22 @@ function getScore(contact) {
         for (let i = 0; i < contact.tags.length; i++) {
             const tag = findTag(contact.tags[i]);
             if (tag !== null && tag.name.toLowerCase().indexOf(word) !== -1) {
-                wordScore += 3;
+                wordScore += TAG_SCORE;
             }
         }
         if (contact.notes.toLowerCase().indexOf(word) !== -1) {
-            wordScore += 2;
+            wordScore += NOTE_SCORE;
         }
         for (let i = 0; i < contact.journal.length; i++) {
             if (contact.journal[i].text.toLowerCase().indexOf(word) !== -1) {
-                wordScore += 1;
+                wordScore += JOURNAL_SCORE;
             }
         }
         if (contact.name.toLowerCase().indexOf(word) !== -1) {
-            wordScore += 2;
+            wordScore += NAME_SCORE;
         }
         if (`${contact.job} ${contact.city}`.toLowerCase().indexOf(word) !== -1) {
-            wordScore += 1;
+            wordScore += JOB_SCORE;
         }
 
         if (wordScore === 0) {
@@ -516,7 +526,7 @@ function showSuggest() {
     }
     openButton.setAttribute('data-contact', contact.id);
     openButton.addEventListener('click', clickContact);
-    nextButton.addEventListener('click', nextSuggest);
+    nextButton.addEventListener('click', showNextSuggest);
     suggestAction.appendChild(openButton);
     suggestAction.appendChild(nextButton);
 
@@ -526,13 +536,13 @@ function showSuggest() {
     suggestCard.appendChild(suggestAction);
 }
 
-function nextSuggest() {
+function showNextSuggest() {
     suggestIndex++;
     showSuggest();
     document.querySelector('.suggestCard').classList.remove('flipCard');
     setTimeout(() => {
         document.querySelector('.suggestCard').classList.add('flipCard');
-    }, 10);
+    }, RESTART_DELAY);
 }
 
 function showTagFilter() {
@@ -816,7 +826,7 @@ function openDetail(contactId) {
 
     dateInput.type = 'date';
     dateInput.value = todayText();
-    textInput.rows = 3;
+    textInput.rows = JOURNAL_ROWS;
     textInput.placeholder = 'Apa yang kalian bicarakan hari ini?';
     journalButton.addEventListener('click', addJournal);
     quickButton.addEventListener('click', addQuickJournal);
@@ -1113,7 +1123,7 @@ function saveContact() {
     const nameValue = document.querySelector('.nameInput').value.trim();
 
     if (nameValue === '') {
-        document.querySelector('.formWarning').textContent = 'Nama wajib diisi.';
+        document.querySelector('.formWarning').textContent = 'Namanya belum diisi.';
         document.querySelector('.nameInput').focus();
         return;
     }
@@ -1404,7 +1414,7 @@ function pressEscape() {
 }
 
 function exportData() {
-    const fileData = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+    const fileData = new Blob([JSON.stringify(appData, null, JSON_SPACE)], { type: 'application/json' });
     const downloadLink = document.createElement('a');
 
     downloadLink.href = URL.createObjectURL(fileData);

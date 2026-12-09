@@ -880,10 +880,10 @@ h1, h2, h3{
 
 .activeView{
     display: block;
-    animation: viewAnimation 0.5s ease;
+    animation: viewAnimation 0.5s;
 }
 
-@keyframes viewAnimation{
+@keyframes viewAnimation {
     0%{
         opacity: 0;
         transform: translateY(24px);
@@ -988,7 +988,7 @@ h1, h2, h3{
     box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.25), 0 -8px 30px rgba(27, 27, 31, 0.06);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    transition: transform 0.7s cubic-bezier(0.65, -0.25, 0.3, 1.3);
+    transition: transform 0.7s;
 }
 
 .dialItem{
@@ -1021,10 +1021,10 @@ h1, h2, h3{
 }
 
 .activeDial .dialText{
-    animation: dialPopAnimation 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+    animation: dialPopAnimation 0.45s;
 }
 
-@keyframes dialPopAnimation{
+@keyframes dialPopAnimation {
     0%{
         transform: scale(0.4);
         opacity: 0;
@@ -1193,10 +1193,10 @@ h1, h2, h3{
 }
 
 .flipCard{
-    animation: flipAnimation 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+    animation: flipAnimation 0.45s;
 }
 
-@keyframes flipAnimation{
+@keyframes flipAnimation {
     0%{
         opacity: 0;
         transform: rotate(-4deg) translateY(10px);
