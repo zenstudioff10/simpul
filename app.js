@@ -5,7 +5,8 @@ const NEVER_DAYS = 999;
 const DAY_MS = 86400000;
 const CLOSE_TEXT = ['', 'Baru kenal', 'Kenal baik', 'Dekat'];
 const MONTH_NAME = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-const TAG_COLOR = ['#2a9d8f', '#1f6f66', '#14213d', '#3d5a80', '#7a8ca3', '#ff6b4a'];
+const TAG_COLOR = ['#a67f3a', '#7a5536', '#0f1c2e', '#2c3e5c', '#8a7a62', '#5c3d24'];
+const OLD_TAG_COLOR = ['#2a9d8f', '#1f6f66', '#14213d', '#3d5a80', '#7a8ca3', '#ff6b4a'];
 const STATUS_TEXT = {
     'prospek': 'Prospek',
     'tertarik': 'Tertarik',
@@ -36,12 +37,12 @@ let chosenColor = TAG_COLOR[0];
 function makeSampleData() {
     return {
         tags: [
-            { id: 'tLiburan', name: 'liburan', color: '#2a9d8f' },
-            { id: 'tProperti', name: 'properti', color: '#3d5a80' },
-            { id: 'tKuliner', name: 'kuliner', color: '#7a8ca3' },
-            { id: 'tUsaha', name: 'pemilik usaha', color: '#ff6b4a' },
-            { id: 'tGolf', name: 'golf', color: '#1f6f66' },
-            { id: 'tKesehatan', name: 'kesehatan', color: '#2a9d8f' },
+            { id: 'tLiburan', name: 'liburan', color: '#a67f3a' },
+            { id: 'tProperti', name: 'properti', color: '#2c3e5c' },
+            { id: 'tKuliner', name: 'kuliner', color: '#8a7a62' },
+            { id: 'tUsaha', name: 'pemilik usaha', color: '#5c3d24' },
+            { id: 'tGolf', name: 'golf', color: '#7a5536' },
+            { id: 'tKesehatan', name: 'kesehatan', color: '#a67f3a' },
         ],
         contacts: [
             {
@@ -165,6 +166,14 @@ function fixData() {
             if (samplePhoto !== undefined) {
                 appData.contacts[index].photo = samplePhoto + PHOTO_SIZE;
             }
+        }
+    }
+
+    for (let index = 0; index < appData.tags.length; index++) {
+        const oldColor = OLD_TAG_COLOR.indexOf(appData.tags[index].color);
+
+        if (oldColor !== -1) {
+            appData.tags[index].color = TAG_COLOR[oldColor];
         }
     }
 }
