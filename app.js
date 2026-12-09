@@ -3,6 +3,8 @@ const REMIND_DAYS = 30;
 const MAX_REMINDER = 6;
 const NEVER_DAYS = 999;
 const DAY_MS = 86400000;
+const COUNTRY_CODE = '62';
+const QUICK_JOURNAL = 'Sudah disapa.';
 const CLOSE_TEXT = ['', 'Baru kenal', 'Kenal baik', 'Dekat'];
 const MONTH_NAME = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 const TAG_COLOR = ['#2f4fb5', '#d9412b', '#1b1b1f', '#1f7a5a', '#6b6862', '#8a5a2b'];
@@ -638,11 +640,12 @@ function openDetail(contactId) {
     detailContent.appendChild(makeElement('p', 'detailJob', `${contact.job} · ${contact.city}`));
     if (contact.phone !== '') {
         detailContent.appendChild(makeElement('p', 'detailPhone', contact.phone));
+        detailContent.appendChild(makeContactLink(contact.phone));
     }
     detailContent.appendChild(makeTagChipDiv(contact.tags));
 
     const viaBox = makeElement('div', 'detailBox', '');
-    viaBox.appendChild(makeElement('div', 'detailLabel', 'JALUR PERANTARA'));
+    viaBox.appendChild(makeElement('div', 'detailLabel', 'Siapa yang mengenalkan'));
     if (viaContact !== null) {
         viaBox.appendChild(makeElement('p', 'detailSmall', 'Dikenalkan oleh'));
         viaBox.appendChild(makePersonLink(viaContact));
@@ -671,33 +674,38 @@ function openDetail(contactId) {
     if (noteText === '') {
         noteText = 'Belum ada catatan.';
     }
-    noteBox.appendChild(makeElement('div', 'detailLabel', 'CATATAN'));
+    noteBox.appendChild(makeElement('div', 'detailLabel', 'Catatan'));
     noteBox.appendChild(makeElement('p', 'detailNote', noteText));
     detailContent.appendChild(noteBox);
 
     const journalBox = makeElement('div', 'detailBox', '');
-    journalBox.appendChild(makeElement('div', 'detailLabel', 'JURNAL'));
+    journalBox.appendChild(makeElement('div', 'detailLabel', 'Jurnal obrolan'));
 
     const journalForm = makeElement('div', 'journalForm', '');
     const dateInput = makeElement('input', 'formInput journalDate', undefined);
     const textInput = makeElement('textarea', 'formInput journalText', undefined);
-    const journalButton = makeElement('button', 'mainButton smallButton', 'Simpan Jurnal');
+    const journalButton = makeElement('button', 'mainButton smallButton', 'Simpan jurnal');
+    const quickButton = makeElement('button', 'lineButton smallButton', 'Sudah disapa hari ini');
+    const journalButtonDiv = makeElement('div', 'journalButtonDiv', '');
 
     dateInput.type = 'date';
     dateInput.value = todayText();
     textInput.rows = 3;
     textInput.placeholder = 'Apa yang kalian bicarakan hari ini?';
     journalButton.addEventListener('click', addJournal);
+    quickButton.addEventListener('click', addQuickJournal);
+    journalButtonDiv.appendChild(journalButton);
+    journalButtonDiv.appendChild(quickButton);
 
     journalForm.appendChild(dateInput);
     journalForm.appendChild(textInput);
-    journalForm.appendChild(journalButton);
+    journalForm.appendChild(journalButtonDiv);
     journalBox.appendChild(journalForm);
     journalBox.appendChild(makeJournalList(contact));
     detailContent.appendChild(journalBox);
 
     const actionDiv = makeElement('div', 'detailAction', '');
-    const editButton = makeElement('button', 'lineButton smallButton', 'Ubah Data');
+    const editButton = makeElement('button', 'lineButton smallButton', 'Ubah data');
     const deleteButton = makeElement('button', 'textButton', 'Hapus kontak');
     editButton.addEventListener('click', openEditContact);
     deleteButton.addEventListener('click', deleteContact);
@@ -707,6 +715,26 @@ function openDetail(contactId) {
 
     document.querySelector('.detailBackground').classList.add('showDetail');
     document.querySelector('.detailPanel').scrollTop = 0;
+}
+
+function makeContactLink(phone) {
+    const contactLinkDiv = makeElement('div', 'contactLinkDiv', '');
+    const whatsappLink = makeElement('a', 'contactLink whatsappLink', 'Chat WhatsApp');
+    const callLink = makeElement('a', 'contactLink', 'Telepon');
+    let phoneNumber = phone.replace(/[^0-9]/g, '');
+
+    if (phoneNumber.startsWith('0')) {
+        phoneNumber = COUNTRY_CODE + phoneNumber.slice(1);
+    }
+
+    whatsappLink.href = `https://wa.me/${phoneNumber}`;
+    whatsappLink.target = '_blank';
+    whatsappLink.rel = 'noopener';
+    callLink.href = `tel:+${phoneNumber}`;
+
+    contactLinkDiv.appendChild(whatsappLink);
+    contactLinkDiv.appendChild(callLink);
+    return contactLinkDiv;
 }
 
 function makePersonLink(contact) {
@@ -757,6 +785,15 @@ function addJournal() {
     }
 
     contact.journal.push({ date: dateValue, text: textValue });
+    saveData();
+    showEverything();
+    openDetail(openedContact);
+}
+
+function addQuickJournal() {
+    const contact = findContact(openedContact);
+
+    contact.journal.push({ date: todayText(), text: QUICK_JOURNAL });
     saveData();
     showEverything();
     openDetail(openedContact);
