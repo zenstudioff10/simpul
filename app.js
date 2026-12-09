@@ -19,7 +19,6 @@ const NEVER_DAYS = 999;
 const DAY_MS = 86400000;
 const COUNTRY_CODE = '62';
 const QUICK_JOURNAL = 'Sudah disapa.';
-const CHAIN_HINT = 'Arahkan kursor ke satu orang untuk melihat jalur perkenalannya.';
 const CLOSE_TEXT = ['', 'Baru kenal', 'Kenal baik', 'Dekat'];
 const DAY_NAME = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 const FULL_MONTH = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -415,7 +414,6 @@ function showEverything() {
     showSuggest();
     showResultInfo();
     showList();
-    showChain();
 }
 
 function showStats() {
@@ -1266,173 +1264,6 @@ function closeAllModal() {
     document.body.style.overflow = '';
 }
 
-function getChildList(contactId) {
-    const childList = [];
-
-    for (let index = 0; index < appData.contacts.length; index++) {
-        if (appData.contacts[index].via === contactId) {
-            childList.push(appData.contacts[index]);
-        }
-    }
-    return childList;
-}
-
-function countDescendant(contactId, seenList) {
-    const childList = getChildList(contactId);
-    let total = 0;
-
-    for (let index = 0; index < childList.length; index++) {
-        if (seenList.indexOf(childList[index].id) === -1) {
-            seenList.push(childList[index].id);
-            total += 1 + countDescendant(childList[index].id, seenList);
-        }
-    }
-    return total;
-}
-
-function countIntroduction() {
-    let total = 0;
-
-    for (let index = 0; index < appData.contacts.length; index++) {
-        if (findContact(appData.contacts[index].via) !== null) {
-            total += 1;
-        }
-    }
-    return total;
-}
-
-function makeChainPerson(contact) {
-    const chainPerson = makeElement('button', 'chainPerson');
-    const chainTextDiv = makeElement('span', 'chainTextDiv');
-
-    chainPerson.setAttribute('data-contact', contact.id);
-    chainPerson.appendChild(makeAvatar('span', 'chainInitial', contact));
-    chainTextDiv.appendChild(makeElement('span', 'chainName', contact.name));
-    chainTextDiv.appendChild(makeElement('span', 'chainJob', contact.job));
-    chainPerson.appendChild(chainTextDiv);
-    chainPerson.addEventListener('click', clickContact);
-    chainPerson.addEventListener('mouseenter', showChainPath);
-    chainPerson.addEventListener('mouseleave', hideChainPath);
-    return chainPerson;
-}
-
-function makeChainBranch(contact, placedList) {
-    const chainBranch = makeElement('div', 'chainBranch');
-    const chainChildDiv = makeElement('div', 'chainChildDiv');
-    const childList = getChildList(contact.id);
-
-    placedList.push(contact.id);
-    chainBranch.appendChild(makeChainPerson(contact));
-
-    for (let index = 0; index < childList.length; index++) {
-        if (placedList.indexOf(childList[index].id) === -1) {
-            chainChildDiv.appendChild(makeChainBranch(childList[index], placedList));
-        }
-    }
-    if (chainChildDiv.children.length > 0) {
-        chainBranch.appendChild(chainChildDiv);
-    }
-    return chainBranch;
-}
-
-function makeChainTree(contact, placedList) {
-    const chainTree = makeElement('div', 'chainTree');
-    chainTree.appendChild(makeChainBranch(contact, placedList));
-    return chainTree;
-}
-
-function showChain() {
-    const chainDiv = document.querySelector('.chainDiv');
-    const chainLoneDiv = document.querySelector('.chainLoneDiv');
-    const chainInfo = document.querySelector('.chainInfo');
-    const rootList = [];
-    const placedList = [];
-
-    chainDiv.innerHTML = '';
-    chainLoneDiv.innerHTML = '';
-    document.querySelector('.chainPathText').textContent = CHAIN_HINT;
-
-    for (let index = 0; index < appData.contacts.length; index++) {
-        const contact = appData.contacts[index];
-        if (findContact(contact.via) === null) {
-            rootList.push({ contact: contact, total: countDescendant(contact.id, [contact.id]) });
-        }
-    }
-    sortDescending(rootList, 'total');
-
-    for (let index = 0; index < rootList.length; index++) {
-        if (rootList[index].total > 0) {
-            chainDiv.appendChild(makeChainTree(rootList[index].contact, placedList));
-        }
-        else {
-            placedList.push(rootList[index].contact.id);
-            chainLoneDiv.appendChild(makeChainPerson(rootList[index].contact));
-        }
-    }
-
-    for (let index = 0; index < appData.contacts.length; index++) {
-        if (placedList.indexOf(appData.contacts[index].id) === -1) {
-            chainDiv.appendChild(makeChainTree(appData.contacts[index], placedList));
-        }
-    }
-
-    if (rootList.length > 0 && rootList[0].total > 0) {
-        chainInfo.textContent = `${rootList[0].contact.name} membuka jalan ke ${rootList[0].total} orang. Jaga hubungan baik dengannya.`;
-    }
-    else {
-        chainInfo.textContent = 'Belum ada yang saling mengenalkan. Isi kolom "Dikenalkan oleh" waktu menambah kontak.';
-    }
-
-    if (chainLoneDiv.children.length === 0) {
-        document.querySelector('.chainSubTitle').classList.add('hiddenChain');
-        document.querySelector('.chainLoneText').classList.add('hiddenChain');
-    }
-    else {
-        document.querySelector('.chainSubTitle').classList.remove('hiddenChain');
-        document.querySelector('.chainLoneText').classList.remove('hiddenChain');
-    }
-}
-
-function showChainPath() {
-    const pathList = [];
-    let contact = findContact(event.currentTarget.getAttribute('data-contact'));
-
-    while (contact !== null && pathList.indexOf(contact) === -1) {
-        pathList.unshift(contact);
-        contact = findContact(contact.via);
-    }
-
-    const allChainPerson = document.querySelectorAll('.chainPerson');
-    for (let index = 0; index < allChainPerson.length; index++) {
-        for (let i = 0; i < pathList.length; i++) {
-            if (allChainPerson[index].getAttribute('data-contact') === pathList[i].id) {
-                allChainPerson[index].classList.add('pathPerson');
-            }
-        }
-    }
-
-    const pathText = document.querySelector('.chainPathText');
-    if (pathList.length === 1) {
-        pathText.textContent = `${pathList[0].name} kamu kenal langsung.`;
-        return;
-    }
-
-    let nameText = pathList[0].name;
-    for (let index = 1; index < pathList.length; index++) {
-        nameText += ` → ${pathList[index].name}`;
-    }
-    pathText.textContent = `Jalurnya: ${nameText}`;
-}
-
-function hideChainPath() {
-    const allPathPerson = document.querySelectorAll('.pathPerson');
-
-    for (let index = 0; index < allPathPerson.length; index++) {
-        allPathPerson[index].classList.remove('pathPerson');
-    }
-    document.querySelector('.chainPathText').textContent = CHAIN_HINT;
-}
-
 function makeDial() {
     const allDialItem = document.querySelectorAll('.dialItem');
 
@@ -1483,15 +1314,6 @@ function showView(viewName) {
     currentView = viewName;
     document.querySelector('.dialWheel').style.transform = `rotate(${-angle}deg)`;
     showDialCenter();
-    centerChain();
-}
-
-function centerChain() {
-    const allChainTree = document.querySelectorAll('.chainTree');
-
-    for (let index = 0; index < allChainTree.length; index++) {
-        allChainTree[index].scrollLeft = (allChainTree[index].scrollWidth - allChainTree[index].clientWidth) / 2;
-    }
 }
 
 function showDialCenter() {
@@ -1505,9 +1327,6 @@ function showDialCenter() {
     }
     else if (currentView === 'sapa') {
         dialCenter.textContent = `${document.querySelectorAll('.reminderItem').length} orang menunggu kabar`;
-    }
-    else if (currentView === 'rantai') {
-        dialCenter.textContent = `${countIntroduction()} perkenalan tercatat`;
     }
     else {
         dialCenter.textContent = 'tersimpan di browser ini';
