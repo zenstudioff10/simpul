@@ -10,6 +10,9 @@ const DAY_MS = 86400000;
 const COUNTRY_CODE = '62';
 const QUICK_JOURNAL = 'Sudah disapa.';
 const CLOSE_TEXT = ['', 'Baru kenal', 'Kenal baik', 'Dekat'];
+const DAY_NAME = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const FULL_MONTH = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const WEEK_DAYS = 7;
 const MONTH_NAME = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 const TAG_COLOR = ['#2f4fb5', '#d9412b', '#1b1b1f', '#1f7a5a', '#6b6862', '#8a5a2b'];
 const OLD_TAG_COLOR = ['#2a9d8f', '#1f6f66', '#14213d', '#3d5a80', '#7a8ca3', '#ff6b4a', '#a67f3a', '#7a5536', '#0f1c2e', '#2c3e5c', '#8a7a62', '#5c3d24', '#c19a4b', '#d4b17a', '#9fb3d1', '#b5a993', '#e0c9a6', '#c08a5c'];
@@ -42,6 +45,7 @@ let chosenColor = TAG_COLOR[0];
 let currentView = 'kenalan';
 let dialBusy = false;
 let touchStartX = 0;
+let suggestIndex = 0;
 
 function makeSampleData() {
     return {
@@ -395,6 +399,8 @@ function showEverything() {
     showTagFilter();
     showReminder();
     showStats();
+    showDate();
+    showSuggest();
     showResultInfo();
     showList();
 }
@@ -423,6 +429,107 @@ function showStats() {
     document.querySelector('.prospekStat').textContent = totalProspek;
     document.querySelector('.klienStat').textContent = totalKlien;
     document.querySelector('.sapaStat').textContent = totalSapa;
+}
+
+function showDate() {
+    const today = new Date();
+    document.querySelector('.dateText').textContent = `${DAY_NAME[today.getDay()]}, ${today.getDate()} ${FULL_MONTH[today.getMonth()]} ${today.getFullYear()}`;
+}
+
+function makeWeekText() {
+    let totalWeek = 0;
+
+    for (let index = 0; index < appData.contacts.length; index++) {
+        const lastDate = lastContactDate(appData.contacts[index]);
+        if (lastDate !== '' && daysSince(lastDate) < WEEK_DAYS) {
+            totalWeek++;
+        }
+    }
+
+    if (totalWeek === 0) {
+        return 'Minggu ini belum ada yang disapa. Mulai dari satu orang saja.';
+    }
+    return `Minggu ini kamu sudah menyapa ${totalWeek} orang. Klik nama untuk lihat catatannya.`;
+}
+
+function getSuggestList() {
+    const suggestList = [];
+
+    for (let index = 0; index < appData.contacts.length; index++) {
+        const contact = appData.contacts[index];
+        const lastDate = lastContactDate(contact);
+        let totalDays = NEVER_DAYS;
+
+        if (lastDate !== '') {
+            totalDays = daysSince(lastDate);
+        }
+        suggestList.push({ contact: contact, totalDays: totalDays });
+    }
+
+    sortDescending(suggestList, 'totalDays');
+    return suggestList;
+}
+
+function showSuggest() {
+    const suggestCard = document.querySelector('.suggestCard');
+    const suggestList = getSuggestList();
+    suggestCard.innerHTML = '';
+
+    if (suggestList.length === 0) {
+        suggestCard.style.display = 'none';
+        return;
+    }
+    suggestCard.style.display = '';
+
+    if (suggestIndex >= suggestList.length) {
+        suggestIndex = 0;
+    }
+
+    const contact = suggestList[suggestIndex].contact;
+    const totalDays = suggestList[suggestIndex].totalDays;
+    const suggestPerson = makeElement('div', 'suggestPerson', '');
+    const suggestNameDiv = makeElement('div', '', '');
+    const suggestAction = makeElement('div', 'suggestAction', '');
+    const openButton = makeElement('button', 'textLink', 'Lihat catatan');
+    const nextButton = makeElement('button', 'textLink', 'Orang lain ↻');
+    let dayText = `${totalDays} hari belum ada kabar.`;
+
+    if (totalDays === NEVER_DAYS) {
+        dayText = 'Belum pernah ada jurnal.';
+    }
+    else if (totalDays <= REMIND_DAYS) {
+        dayText = `Terakhir disapa ${totalDays} hari lalu.`;
+    }
+
+    suggestNameDiv.appendChild(makeElement('div', 'suggestName', contact.name));
+    suggestNameDiv.appendChild(makeElement('div', 'suggestJob', contact.job));
+    suggestPerson.appendChild(makeAvatar('span', 'suggestInitial', contact));
+    suggestPerson.appendChild(suggestNameDiv);
+
+    if (contact.phone !== '') {
+        const whatsappLink = makeContactLink(contact.phone).querySelector('.whatsappLink');
+        whatsappLink.textContent = 'WhatsApp';
+        suggestAction.appendChild(whatsappLink);
+    }
+    openButton.setAttribute('data-contact', contact.id);
+    openButton.addEventListener('click', clickContact);
+    nextButton.addEventListener('click', nextSuggest);
+    suggestAction.appendChild(openButton);
+    suggestAction.appendChild(nextButton);
+
+    suggestCard.appendChild(makeElement('div', 'suggestLabel', 'Coba sapa hari ini'));
+    suggestCard.appendChild(suggestPerson);
+    suggestCard.appendChild(makeElement('p', 'suggestDays', dayText));
+    suggestCard.appendChild(suggestAction);
+}
+
+function nextSuggest() {
+    suggestIndex++;
+    showSuggest();
+    document.querySelector('.suggestCard').classList.remove('flipCard');
+    setTimeout(() => {
+        document.querySelector('.suggestCard').classList.add('flipCard');
+    }, 10);
 }
 
 function showTagFilter() {
@@ -523,7 +630,7 @@ function showResultInfo() {
     }
 
     if (filterText === '') {
-        resultInfo.textContent = 'Klik nama untuk lihat catatan dan jurnalnya.';
+        resultInfo.textContent = makeWeekText();
     }
     else {
         resultInfo.textContent = `${totalMatch} orang${filterText}.`;

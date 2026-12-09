@@ -909,6 +909,11 @@ h1, h2, h3{
 
 .sparkStat{
     cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.sparkStat:hover{
+    transform: translateX(4px);
 }
 
 .dialFade{
@@ -1132,11 +1137,121 @@ h1, h2, h3{
 }
 
 .mainTopDiv{
-    margin-bottom: 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 50px;
+    margin-bottom: 30px;
+}
+
+.mainTopText{
+    flex: 1;
+    min-width: 0;
+}
+
+.dateText{
+    margin: 0;
+    margin-bottom: 10px;
+    color: #8a8578;
+    font-size: 14px;
+}
+
+.suggestCard{
+    width: 330px;
+    flex-shrink: 0;
+    padding: 18px 20px;
+    background-color: #fbf8ef;
+    border: 1px solid #d2c7ab;
+    border-radius: 16px;
+    box-shadow: 0 14px 34px rgba(27, 27, 31, 0.08);
+    transform: rotate(1.5deg);
+}
+
+.flipCard{
+    animation: flipAnimation 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes flipAnimation{
+    0%{
+        opacity: 0;
+        transform: rotate(-4deg) translateY(10px);
+    }
+}
+
+.suggestLabel{
+    margin-bottom: 12px;
+    color: #d9412b;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 19px;
+}
+
+.suggestPerson{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.suggestInitial{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: #ece5d0;
+    border-radius: 50%;
+    font-weight: 600;
+}
+
+.suggestName{
+    color: #1b1b1f;
+    font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.suggestJob{
+    color: #5b5850;
+    font-size: 13px;
+}
+
+.suggestDays{
+    margin: 12px 0 14px 0;
+    color: #1b1b1f;
+    font-size: 14px;
+}
+
+.suggestAction{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.suggestAction .contactLink{
+    padding: 8px 14px;
+}
+
+.textLink{
+    padding: 0;
+    background: none;
+    border: none;
+    color: #2f4fb5;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.textLink:hover{
+    color: #1b1b1f;
 }
 
 .mainTitle{
-    max-width: 640px;
+    max-width: 700px;
+    text-wrap: balance;
     font-size: 48px;
     line-height: 1.1;
     letter-spacing: -1px;
@@ -2199,6 +2314,17 @@ h1, h2, h3{
 
     .appLayout{
         padding: 146px 16px 190px 16px;
+    }
+
+    .mainTopDiv{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 28px;
+    }
+
+    .suggestCard{
+        width: auto;
+        transform: none;
     }
 
     .tagView .tagFilterDiv, .sapaView .reminderDiv{

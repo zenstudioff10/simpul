@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="style.css?v=31">
+    <link rel="stylesheet" href="style.css?v=32">
     <link rel="icon" href="simpulLogo.png">
 </head>
 <body class="appBody">
@@ -31,10 +31,12 @@
     <div class="appLayout">
         <section class="viewPanel activeView" data-view="kenalan">
             <div class="mainTopDiv">
-                <div>
+                <div class="mainTopText">
+                    <p class="dateText"></p>
                     <h1 class="mainTitle">Siapa yang bisa kamu hubungi hari ini?</h1>
                     <p class="resultInfo"></p>
                 </div>
+                <div class="suggestCard"></div>
             </div>
 
             <div class="statDiv">
@@ -52,7 +54,7 @@
                 </div>
                 <div class="statBox sparkStat">
                     <div class="statNumber sapaStat"></div>
-                    <div class="statText">Perlu disapa</div>
+                    <div class="statText">Perlu disapa →</div>
                 </div>
             </div>
 
@@ -210,6 +212,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=13"></script>
+    <script src="app.js?v=14"></script>
 </body>
 </html>
