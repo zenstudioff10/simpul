@@ -487,11 +487,101 @@ h1, h2, h3{
 }
 
 .masalahSection{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 80px;
     padding: 150px 6% 90px 6%;
 }
 
 .masalahContent{
-    max-width: 780px;
+    flex: 1;
+    max-width: 720px;
+}
+
+.masalahPhone{
+    width: 340px;
+    flex-shrink: 0;
+    padding: 22px 0 10px 0;
+    background-color: #fbf8ef;
+    border: 1px solid #d2c7ab;
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(27, 27, 31, 0.1);
+    transform: rotate(2deg);
+}
+
+.masalahPhone.showItem{
+    transform: rotate(2deg);
+}
+
+.phoneHead{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 22px 14px 22px;
+    border-bottom: 1px solid #ddd3bb;
+}
+
+.phoneTitle{
+    color: #1b1b1f;
+    font-weight: 600;
+    font-size: 22px;
+}
+
+.phoneTotal{
+    color: #8a8578;
+    font-size: 12px;
+}
+
+.phoneRow{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 22px;
+    border-bottom: 1px solid #efe8d4;
+}
+
+.phoneRow:last-child{
+    border-bottom: none;
+}
+
+.phoneLetter{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    background-color: #ece5d0;
+    border-radius: 50%;
+    color: #5b5850;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.phoneInfo{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+}
+
+.phoneName{
+    width: 100%;
+    color: #1b1b1f;
+    font-size: 14px;
+}
+
+.phoneNumber{
+    color: #8a8578;
+    font-size: 12px;
+}
+
+.phoneNote{
+    color: #d9412b;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
 }
 
 .masalahText{
@@ -1866,7 +1956,14 @@ h1, h2, h3{
     }
 
     .masalahSection{
+        flex-direction: column;
+        gap: 50px;
         padding: 90px 16px 50px 16px;
+    }
+
+    .masalahPhone{
+        width: 100%;
+        max-width: 340px;
     }
 
     .masalahText{
