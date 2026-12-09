@@ -497,6 +497,9 @@ function showSuggest() {
     if (totalDays === NEVER_DAYS) {
         dayText = 'Belum pernah ada jurnal.';
     }
+    else if (totalDays === 0) {
+        dayText = 'Sudah disapa hari ini.';
+    }
     else if (totalDays <= REMIND_DAYS) {
         dayText = `Terakhir disapa ${totalDays} hari lalu.`;
     }
