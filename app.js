@@ -13,7 +13,6 @@ const NAME_SCORE = 2;
 const JOURNAL_SCORE = 1;
 const JOB_SCORE = 1;
 const JOURNAL_ROWS = 3;
-const JSON_SPACE = 2;
 const RESTART_DELAY = 10;
 const NEVER_DAYS = 999;
 const DAY_MS = 86400000;
@@ -134,10 +133,6 @@ function startApp() {
     document.querySelector('.saveTagButton').addEventListener('click', addTagFromManager);
     document.querySelector('.newTagInput').addEventListener('keydown', pressEnterNewTag);
     document.querySelector('.tagNameInput').addEventListener('keydown', pressEnterTagManager);
-    document.querySelector('.exportButton').addEventListener('click', exportData);
-    document.querySelector('.importButton').addEventListener('click', chooseImportFile);
-    document.querySelector('.importInput').addEventListener('change', importData);
-    document.querySelector('.resetSampleButton').addEventListener('click', resetSample);
     document.querySelector('.pickPhotoButton').addEventListener('click', pickPhoto);
     document.querySelector('.photoInput').addEventListener('change', choosePhoto);
     document.querySelector('.removePhotoButton').addEventListener('click', removeChosenPhoto);
@@ -174,21 +169,7 @@ function loadData() {
         appData = JSON.parse(savedData);
     }
 
-    fixData();
     saveData();
-}
-
-function fixData() {
-    for (let index = 0; index < appData.contacts.length; index++) {
-        const contact = appData.contacts[index];
-
-        if (STATUS_TEXT[contact.status] === undefined) {
-            contact.status = 'baru';
-        }
-        if (contact.photo === undefined) {
-            contact.photo = '';
-        }
-    }
 }
 
 function saveData() {
@@ -1436,11 +1417,8 @@ function showDialCenter() {
     else if (currentView === 'tag') {
         dialCenter.textContent = `${appData.tags.length} label`;
     }
-    else if (currentView === 'sapa') {
-        dialCenter.textContent = `${document.querySelectorAll('.reminderItem').length} orang menunggu kabar`;
-    }
     else {
-        dialCenter.textContent = 'tersimpan di peramban ini';
+        dialCenter.textContent = `${document.querySelectorAll('.reminderItem').length} orang menunggu kabar`;
     }
 }
 
@@ -1522,85 +1500,6 @@ function pressEscape() {
     }
     else {
         closeDetail();
-    }
-}
-
-function exportData() {
-    const fileData = new Blob([JSON.stringify(appData, null, JSON_SPACE)], { type: 'application/json' });
-    const downloadLink = document.createElement('a');
-
-    downloadLink.href = URL.createObjectURL(fileData);
-    downloadLink.download = `simpul-${todayText()}.json`;
-    downloadLink.click();
-    URL.revokeObjectURL(downloadLink.href);
-}
-
-function resetSample() {
-    if (!confirm('Ganti semua data dengan 10 contoh kenalan? Data yang sekarang akan hilang.')) {
-        return;
-    }
-
-    const allStatusTab = document.querySelectorAll('.statusTab');
-    for (let index = 0; index < allStatusTab.length; index++) {
-        allStatusTab[index].classList.remove('activeStatus');
-    }
-    allStatusTab[0].classList.add('activeStatus');
-
-    appData = makeSampleData();
-    fixData();
-    saveData();
-    currentTag = '';
-    currentStatus = '';
-    searchText = '';
-    document.querySelector('.searchInput').value = '';
-    document.querySelector('.searchDiv').classList.remove('filledSearch');
-    showEverything();
-    showView('kenalan');
-}
-
-function chooseImportFile() {
-    document.querySelector('.importInput').click();
-}
-
-function importData() {
-    const chosenFile = event.currentTarget.files[0];
-    const fileReader = new FileReader();
-
-    if (chosenFile === undefined) {
-        return;
-    }
-
-    fileReader.addEventListener('load', readImportFile);
-    fileReader.readAsText(chosenFile);
-    event.currentTarget.value = '';
-}
-
-function readImportFile() {
-    const fileText = event.currentTarget.result.trim();
-
-    if (fileText[0] !== '{' || fileText[fileText.length - 1] !== '}' || fileText.indexOf('"contacts"') === -1 || fileText.indexOf('"tags"') === -1) {
-        alert('Berkas tidak dapat dibaca. Pastikan berkas berasal dari tombol Ekspor di Simpul.');
-        return;
-    }
-
-    let newData = null;
-    try {
-        newData = JSON.parse(fileText);
-    }
-    catch (error) {
-        newData = null;
-    }
-
-    if (newData === null || !Array.isArray(newData.contacts) || !Array.isArray(newData.tags)) {
-        alert('Berkas tidak dapat dibaca. Pastikan berkas berasal dari tombol Ekspor di Simpul.');
-        return;
-    }
-    if (confirm(`Ganti data sekarang dengan ${newData.contacts.length} kontak dari berkas ini?`)) {
-        appData = newData;
-        fixData();
-        currentTag = '';
-        saveData();
-        showEverything();
     }
 }
 
