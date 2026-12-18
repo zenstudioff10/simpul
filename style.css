@@ -707,6 +707,8 @@ h1, h2, h3{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
     padding: 34px 6%;
     background-color: var(--ink);
     color: var(--night-soft);
