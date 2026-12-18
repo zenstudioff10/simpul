@@ -19,7 +19,6 @@ const NEVER_DAYS = 999;
 const DAY_MS = 86400000;
 const COUNTRY_CODE = '62';
 const MIN_PHONE_DIGITS = 9;
-const DIAL_HINT_KEY = 'simpulDialHint';
 const QUICK_JOURNAL = 'Sudah disapa.';
 const CLOSE_TEXT = ['', 'Baru kenal', 'Kenal baik', 'Dekat'];
 const WEEK_DAYS = 7;
@@ -1422,7 +1421,6 @@ function showView(viewName) {
 
     if (currentView !== viewName) {
         window.scrollTo(0, 0);
-        localStorage.setItem(DIAL_HINT_KEY, 'sudah');
     }
     currentView = viewName;
     document.querySelector('.dialWheel').style.transform = `rotate(${-angle}deg)`;
@@ -1432,10 +1430,7 @@ function showView(viewName) {
 function showDialCenter() {
     const dialCenter = document.querySelector('.dialCenter');
 
-    if (localStorage.getItem(DIAL_HINT_KEY) === null) {
-        dialCenter.textContent = 'Klik atau geser roda ini untuk pindah halaman';
-    }
-    else if (currentView === 'kenalan') {
+    if (currentView === 'kenalan') {
         dialCenter.textContent = `${getMatchList().length} orang di daftar`;
     }
     else if (currentView === 'tag') {
